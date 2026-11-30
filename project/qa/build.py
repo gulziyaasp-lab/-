@@ -226,9 +226,8 @@ def q_layout(q, maxw=820):
     toks = q["text"].split(" "); lines = [[]]; widths = [0]
     for tk in toks:
         acc = tk == q["acc"]
-        f = font("caveat", QA) if acc else font("Black", QF)
-        core = tk.rstrip("?,.!") if acc else tk; tailp = tk[len(core):]
-        w = d0.textlength(core, font=f) + (d0.textlength(tailp, font=font("Black", QF)) + 4 if tailp else 0)
+        f = font("Black", QF)
+        w = d0.textlength(tk, font=f)
         sp = d0.textlength(" ", font=font("Black", QF))
         if lines[-1] and widths[-1] + sp + w > maxw:
             lines.append([]); widths.append(0)
@@ -243,13 +242,13 @@ def draw_question(frame, ov, q, t):
     lines, widths = q["lay"]
     LH = 100
     bw = max(widths) + 120; bh = 120 + LH * len(lines) + 30
-    bx, by = (W - bw) / 2, 360
+    bx, by = (W - bw) / 2, 1000 - bh
     # целевая плашка (сжатая) сверху
     lab = f"ВОПРОС {q['n']}/6"
     lab_im, lp, lb = ctext(lab, "Bold", 32, SKY, False)
     sh_im, sp_, sb = ctext(q["short"], "Bold", 44, WHITE, False)
     cw = lab_im.width + sh_im.width - lp * 2 + 22 + 64; ch = 92
-    cx, cy = (W - cw) / 2, 232
+    cx, cy = (W - cw) / 2, 912
     tin = ease_out((t - q["s"]) / 0.45)
     tm = ease_io((t - q["big_end"]) / 0.45)                 # морф большая -> маленькая
     tout = 1 - ease_out((t - q["chip_end"]) / 0.3) if t > q["chip_end"] else 1.0
@@ -274,15 +273,7 @@ def draw_question(frame, ov, q, t):
                 wt = q["s"] + 0.15 + span * k / max(1, n); k += 1
                 pa = ease_out((t - wt) / 0.35)
                 if pa <= 0: continue
-                if acc:
-                    core = tk.rstrip("?,.!"); tailp = tk[len(core):]
-                    im, p, bl = ctext(core, "caveat", QA, CREAM, True); yoff = -26
-                    if tailp:
-                        pim, pp_, _ = ctext(tailp, "Black", QF, WHITE, True)
-                        cw0 = ImageDraw.Draw(Image.new("RGBA", (1, 1))).textlength(core, font=font("caveat", QA))
-                        paste_alpha(ov, pim, lx + ox + cw0 + 4 - pp_, ly - pp_ + (1 - pa) * 26, pa * big_a)
-                else:
-                    im, p, bl = ctext(tk, "Black", QF, WHITE, True); yoff = 0
+                im, p, bl = ctext(tk, "Black", QF, CREAM if acc else WHITE, True); yoff = 0
                 if pa < 0.7:
                     im = im.filter(ImageFilter.GaussianBlur(6 * (1 - pa / 0.7)))
                 paste_alpha(ov, im, lx + ox - p, ly - p + yoff + (1 - pa) * 26, pa * big_a)
@@ -321,7 +312,7 @@ def draw_chip(frame, ov, c, t):
         first_t = min(tt for tt, s in c["subs"] if s in norm)
         h_ = 104 + 58 * ease_out((t - first_t) / 0.3)
     cw_ = inner
-    bw = cw_ + 76; bx = (W - bw) / 2; by = 850 + (1 - a_in) * 30
+    bw = cw_ + 76; bx = (W - bw) / 2; by = 1488 + (1 - a_in) * 30
     sc = 0.9 + 0.1 * back((t - c["s"]) / 0.4)
     bw2, bh2 = bw * sc, h_ * sc
     glass(frame, ov, (bx + (bw - bw2) / 2, by + (h_ - bh2) / 2, bx + (bw + bw2) / 2, by + (h_ + bh2) / 2), 34, a)
@@ -361,7 +352,7 @@ def draw_hook(frame, ov, t):
     if t > HOOK_END + 0.4: return
     a_out = 1 - ease_out((t - HOOK_END) / 0.3) if t > HOOK_END else 1
     l1, p1, _ = ctext("6 вопросов", "Black", 118, WHITE, True)
-    l2, p2, _ = ctext("турагентам", "caveat", 150, CREAM, True)
+    l2, p2, _ = ctext("турагентам", "Black", 118, CREAM, True)
     a1 = ease_out((t - 0.1) / 0.45); a2 = ease_out((t - 0.45) / 0.45)
     ga = ease_out(t / 0.35) * a_out; sc = 0.92 + 0.08 * back(t / 0.5)
     gw, gh = 760 * sc, 330 * sc
@@ -369,21 +360,21 @@ def draw_hook(frame, ov, t):
     im1 = l1 if a1 > 0.75 else l1.filter(ImageFilter.GaussianBlur(8 * (1 - a1)))
     im2 = l2 if a2 > 0.75 else l2.filter(ImageFilter.GaussianBlur(8 * (1 - a2)))
     paste_alpha(ov, im1, (W - l1.width) / 2, 270 - p1 + (1 - a1) * 30, a1 * a_out)
-    paste_alpha(ov, im2, (W - l2.width) / 2 + 40, 385 - p2 + (1 - a2) * 30, a2 * a_out)
+    paste_alpha(ov, im2, (W - l2.width) / 2, 400 - p2 + (1 - a2) * 30, a2 * a_out)
 
 def draw_brand(frame, ov, t):
     if t < BRAND_T: return
     a = ease_out((t - BRAND_T) / 0.4)
-    s1, p1, _ = ctext("лучшее турагентство", "caveat", 96, CREAM, True)
+    s1, p1, _ = ctext("лучшее турагентство", "Bold", 56, CREAM, True)
     s2, p2, _ = ctext(BRAND.upper(), "Black", 150, WHITE, True)
     bw = max(s1.width - p1 * 2, s2.width - p2 * 2) + 140; bh = 330
     sc = 0.88 + 0.12 * back((t - BRAND_T) / 0.55)
-    bx, by = (W - bw * sc) / 2, 380 + (bh - bh * sc) / 2
+    bx, by = (W - bw * sc) / 2, 670 + (bh - bh * sc) / 2
     glass(frame, ov, (bx, by, bx + bw * sc, by + bh * sc), 40, a)
-    paste_alpha(ov, s1, (W - s1.width) / 2, 420 - p1 + (1 - a) * 20, a)
+    paste_alpha(ov, s1, (W - s1.width) / 2, 720 - p1 + (1 - a) * 20, a)
     a2 = ease_out((t - BRAND_T - 0.2) / 0.4)
     im = s2 if a2 > 0.7 else s2.filter(ImageFilter.GaussianBlur(8 * (1 - a2)))
-    paste_alpha(ov, im, (W - s2.width) / 2, 530 - p2 + (1 - a2) * 24, a2)
+    paste_alpha(ov, im, (W - s2.width) / 2, 820 - p2 + (1 - a2) * 24, a2)
 
 # ---------------- зумы ----------------
 ZC = (540, 1180)
@@ -505,7 +496,6 @@ def render_frame(buf, t):
         if q["s"] - 0.05 <= t <= q["chip_end"] + 0.35 and not (meme and t > q["big_end"]):
             draw_question(fr, ov, q, t)
     draw_brand(fr, ov, t)
-    draw_subs(ov, t)
     out = fr.convert("RGBA"); out.alpha_composite(ov)
     arr = np.asarray(out.convert("RGB")).astype(np.int16)
     arr += GRAIN[int(t * FPS) % 4]
