@@ -1,0 +1,6 @@
+qa/src/
+qa/out/
+qa/frames/
+fonts/fontsource/
+fonts/*.tgz
+__pycache__/
