@@ -14,12 +14,12 @@ FPS, DUR = 30, 8
 NFR = FPS * DUR
 
 # ---------- projection (Mercator) ----------
-LON0, LON1 = 33.0, 127.0
+LON0, LON1 = 25.0, 127.0
 LAT_C = 14.0
 k = W / math.radians(LON1 - LON0)
 def merc(lat): return math.log(math.tan(math.pi / 4 + math.radians(lat) / 2))
 YC = merc(LAT_C)
-Y_SHIFT = 100 * S
+Y_SHIFT = 70 * S
 def proj(lon, lat):
     lat = max(min(lat, 85), -85)
     x = (math.radians(lon - LON0)) * k
@@ -125,7 +125,7 @@ def make_background():
     cx, cy = W / 2, H * 0.5
     r = np.sqrt(((xx - cx) / W) ** 2 + ((yy - cy) / H) ** 2)
     vig = np.clip(1 - 0.9 * r ** 2, 0.35, 1)[..., None]
-    top = np.clip(1 - (0.32 * H - yy) / (0.32 * H), 0, 1)[..., None]
+    top = np.clip(1 - (0.30 * H - yy) / (0.30 * H) + 0.25, 0, 1)[..., None]
     bot = np.clip(1 - (yy - 0.80 * H) / (0.20 * H), 0, 1)[..., None]
     shade = 0.25 + 0.75 * np.minimum(top, bot)
     img = img * vig * (0.55 + 0.45 * shade) * 1.0
@@ -224,10 +224,11 @@ RED = (255, 45, 45)
 ORIGIN = (76.9, 43.2)
 DEST = [
     # name, flag, lon, lat, air, sea, label dx, dy (px @1x), anchor
+    ('Египет',     '🇪🇬', 33.8, 27.2, 23, 23, -20, 12, 'l'),
     ('Индия',      '🇮🇳', 73.8, 15.4, 32, 28, -13, -47, 'r'),
-    ('Вьетнам',    '🇻🇳', 109.2, 12.2, 30, 27, -10, -56, 'r'),
-    ('Филиппины',  '🇵🇭', 121.0, 12.5, 30, 27, 32, 14, 'r'),
-    ('Таиланд',    '🇹🇭', 98.3, 7.9, 31, 28, -8, 14, 'c'),
+    ('Вьетнам',    '🇻🇳', 109.2, 12.2, 30, 27, 0, 14, 'c'),
+    ('Филиппины',  '🇵🇭', 121.0, 12.5, 30, 27, 2, -58, 'r'),
+    ('Таиланд',    '🇹🇭', 98.3, 7.9, 31, 28, -20, 36, 'c'),
     ('Шри-Ланка',  '🇱🇰', 80.7, 7.2, 30, 28, -13, -33, 'r'),
     ('Мальдивы',   '🇲🇻', 73.4, 3.2, 30, 28, -13, -8, 'r'),
     ('Сейшелы',    '🇸🇨', 55.5, -4.7, 30, 28, 12, -6, 'l'),
@@ -371,13 +372,13 @@ def render():
 
         # title
         ta = ease(t / 0.6)
-        draw_text(img, (W / 2, 96 * S - (1 - ta) * 20 * S), 'ГДЕ ТЕПЛО', title, (255, 255, 255), anchor='c', alpha=int(255 * ta))
+        draw_text(img, (W / 2, 215 * S - (1 - ta) * 20 * S), 'ГДЕ ТЕПЛО', title, (255, 255, 255), anchor='c', alpha=int(255 * ta))
         sa = ease((t - 0.25) / 0.6)
-        draw_text(img, (W / 2, 166 * S - (1 - sa) * 20 * S), 'НА НОВЫЙ ГОД 🎄', sub, RED, esize=30, anchor='c', alpha=int(255 * sa))
+        draw_text(img, (W / 2, 285 * S - (1 - sa) * 20 * S), 'НА НОВЫЙ ГОД 🎄', sub, RED, esize=30, anchor='c', alpha=int(255 * sa))
 
         ba = ease((t - 4.6) / 0.6)
         if ba > 0:
-            draw_text(img, (W / 2, 1150 * S), 'Сохраняй, чтобы не потерять 📌', small, (255, 255, 255), esize=22, anchor='c', alpha=int(255 * ba))
+            draw_text(img, (W / 2, 1040 * S), 'Сохраняй, чтобы не потерять 📌', small, (255, 255, 255), esize=22, anchor='c', alpha=int(255 * ba))
 
         img.convert('RGB').resize((W // S, H // S), Image.LANCZOS).save(os.path.join(OUT, f'{fi:04d}.png'))
 
