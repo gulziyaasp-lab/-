@@ -19,7 +19,7 @@ def font(name, size):
     return _fc[k]
 
 WHITE = (255, 255, 255); CREAM = (246, 232, 200); SKY = (124, 200, 255)
-GLASS = (14, 17, 24); BRAND = "Ель Тур"   # <- проверить написание названия агентства
+GLASS = (14, 17, 24); BRAND = "Eltour"
 
 # ---------------- монтажный лист ----------------
 ORDER = ["c1", "c2", "c3", "c5", "c6", "c4"]
@@ -366,7 +366,7 @@ def draw_brand(frame, ov, t):
     if t < BRAND_T: return
     a = ease_out((t - BRAND_T) / 0.4)
     s1, p1, _ = ctext("лучшее турагентство", "Bold", 56, CREAM, True)
-    s2, p2, _ = ctext(BRAND.upper(), "Black", 150, WHITE, True)
+    s2, p2, _ = ctext(BRAND, "Black", 150, WHITE, True)
     bw = max(s1.width - p1 * 2, s2.width - p2 * 2) + 140; bh = 330
     sc = 0.88 + 0.12 * back((t - BRAND_T) / 0.55)
     bx, by = (W - bw * sc) / 2, 670 + (bh - bh * sc) / 2
@@ -524,7 +524,7 @@ def main():
         sheet.save(out); return
     aud = f"{HERE}/out/mix.wav"; build_audio(aud)
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
-                            "-r", str(FPS), "-i", "-", "-i", aud, "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
+                            "-r", str(FPS), "-i", "-", "-i", aud, "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", "14M", "-bufsize", "28M",
                             "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
                             "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     total = int(round(TOTAL * FPS))
