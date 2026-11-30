@@ -1,6 +1,7 @@
 """Synthesised 120 bpm track for the Gudauri reel. Usage: python3 gudauri_music.py out.wav"""
 import sys, numpy as np, wave
-SR = 44100; BPM = 120; B = 60 / BPM; DUR = 26.0
+import os
+SR = 44100; BPM = 120; B = 60 / BPM; DUR = float(os.environ.get('DUR', 26.0))
 n = int(SR * DUR); L = np.zeros(n); R = np.zeros(n)
 rng = np.random.default_rng(1)
 def add(sig, t, pan=0.0, gain=1.0):
@@ -69,10 +70,11 @@ def whoosh(dur=0.35):
 CH = [[57, 60, 64], [53, 57, 60], [48, 55, 64], [55, 59, 62]]
 BASS = [45, 41, 36, 43]
 MEL = [76, 72, 69, 72, 74, 72, 69, 67]
-for bar in range(13):
+NB = int(DUR / (4 * B))
+for bar in range(NB):
     t0 = bar * 4 * B; c = bar % 4
-    add(pad(CH[c], 4 * B), t0, gain=1.0 if 2 <= bar < 11 else 1.3)
-    if bar < 2 or bar >= 11:            # intro / outro: bells
+    add(pad(CH[c], 4 * B), t0, gain=1.0 if 2 <= bar < NB - 2 else 1.3)
+    if bar < 2 or bar >= NB - 2:            # intro / outro: bells
         for k in range(4): add(bell(CH[c][k % 3] + 24), t0 + k * B, pan=0.3 * (-1) ** k)
         continue
     for k in range(4):                   # drums
@@ -88,10 +90,12 @@ for bar in range(13):
         add(pluck(m), t0 + k * B / 2, pan=0.25 * (-1) ** k)
 add(riser(2.0), 2.0)
 for k in range(8): add(clap() * 0.5, 3.0 + k * B / 8)
-for h in (4.0, 8.0, 14.0, 18.0, 22.0): add(boom(), h)
-for h in (8.0, 11.6, 14.0, 18.0, 19.2, 20.2, 21.2, 22.0): add(whoosh(), h - 0.3, gain=0.8)
+BOOMS = [float(x) for x in os.environ.get('BOOMS', '4,8,14,18,22').split(',')]
+WHOOSH = [float(x) for x in os.environ.get('WHOOSH', '8,11.6,14,18,19.2,20.2,21.2,22').split(',')]
+for h in BOOMS: add(boom(), h)
+for h in WHOOSH: add(whoosh(), h - 0.3, gain=0.8)
 # fade out
-fade = np.ones(n); fs = int(24.5 * SR); fade[fs:] = np.linspace(1, 0, n - fs)
+fade = np.ones(n); fs = int((DUR - 1.5) * SR); fade[fs:] = np.linspace(1, 0, n - fs)
 L *= fade; R *= fade
 mx = max(np.abs(L).max(), np.abs(R).max())
 L = np.tanh(L / mx * 1.3) * 0.9; R = np.tanh(R / mx * 1.3) * 0.9
