@@ -71,7 +71,7 @@
 
 <script src="__NPM__/topojson-client-3.1.0/package/dist/topojson-client.min.js"></script>
 <script>
-const SCRIPT = __SCRIPT__, TIM = __TIMINGS__, WORLD = __WORLD__, CUTS = __CUTS__;
+const SUBS = __SUBS__, SCRIPT = __SCRIPT__, TIM = __TIMINGS__, WORLD = __WORLD__, CUTS = __CUTS__;
 const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
 const clamp = (x,a=0,b=1) => Math.max(a, Math.min(b, x)), ease = x => 1 - Math.pow(1 - clamp(x), 3);
 const win = (t, a, b, fi=.35, fo=.3) => clamp((t-a)/fi) * clamp((b-t)/fo);   // видимость в окне [a,b]
@@ -137,7 +137,7 @@ window.render = t => {
   let fl = 0; CUTS.forEach(c => { fl = Math.max(fl, clamp(1 - Math.abs(t - c)/0.12) * .55); }); $('flash').style.opacity = fl;
   // субтитры
   let html = ''; TIM.lines.forEach((tm, i) => { if (t >= tm.start - .05 && t < (TIM.lines[i+1] ? TIM.lines[i+1].start - .05 : 99)) html = subHTML(SCRIPT[i]); });
-  if (t > 52.9) html = '';
+  if (t > 52.9 || !SUBS) html = '';
   const sb = $('sub'); if (sb.dataset.h !== html) { sb.innerHTML = html; sb.dataset.h = html; }
 };
 </script>

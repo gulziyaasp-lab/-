@@ -9,7 +9,8 @@ const CUTS = [6.35, 15.0, 19.0, 21.5, 26.2, 37.0, 47.0, 52.85];
 const tim = JSON.parse(fs.readFileSync(path.join(dir, 'timings.json')));
 const html = fs.readFileSync(path.join(dir, 'overlay.html'), 'utf8').replaceAll('__NPM__', 'file://' + path.resolve(NPM))
   .replace('__SCRIPT__', fs.readFileSync(path.join(dir, 'script.json'), 'utf8')).replace('__TIMINGS__', JSON.stringify(tim))
-  .replace('__WORLD__', fs.readFileSync(path.join(NPM, 'world-atlas-2.0.2/package/countries-50m.json'), 'utf8')).replace('__CUTS__', JSON.stringify(CUTS));
+  .replace('__WORLD__', fs.readFileSync(path.join(NPM, 'world-atlas-2.0.2/package/countries-50m.json'), 'utf8')).replace('__CUTS__', JSON.stringify(CUTS))
+  .replace('__SUBS__', process.env.SUBS === '0' ? 'false' : 'true');   // SUBS=0 — без субтитров
 const tmp = path.join(dir, '.overlay_tmp.html'); fs.writeFileSync(tmp, html);
 (async () => {
   const b = await chromium.launch(), pg = await b.newPage({ viewport: { width: 1080, height: 1920 } });
