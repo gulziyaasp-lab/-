@@ -242,13 +242,13 @@ def draw_question(frame, ov, q, t):
     lines, widths = q["lay"]
     LH = 100
     bw = max(widths) + 120; bh = 120 + LH * len(lines) + 30
-    bx, by = (W - bw) / 2, 1000 - bh
+    bx, by = (W - bw) / 2, 880 - bh
     # целевая плашка (сжатая) сверху
     lab = f"ВОПРОС {q['n']}/6"
     lab_im, lp, lb = ctext(lab, "Bold", 32, SKY, False)
     sh_im, sp_, sb = ctext(q["short"], "Bold", 44, WHITE, False)
     cw = lab_im.width + sh_im.width - lp * 2 + 22 + 64; ch = 92
-    cx, cy = (W - cw) / 2, 912
+    cx, cy = (W - cw) / 2, 790
     tin = ease_out((t - q["s"]) / 0.45)
     tm = ease_io((t - q["big_end"]) / 0.45)                 # морф большая -> маленькая
     tout = 1 - ease_out((t - q["chip_end"]) / 0.3) if t > q["chip_end"] else 1.0
@@ -369,12 +369,12 @@ def draw_brand(frame, ov, t):
     s2, p2, _ = ctext(BRAND, "Black", 150, WHITE, True)
     bw = max(s1.width - p1 * 2, s2.width - p2 * 2) + 140; bh = 330
     sc = 0.88 + 0.12 * back((t - BRAND_T) / 0.55)
-    bx, by = (W - bw * sc) / 2, 670 + (bh - bh * sc) / 2
+    bx, by = (W - bw * sc) / 2, 550 + (bh - bh * sc) / 2
     glass(frame, ov, (bx, by, bx + bw * sc, by + bh * sc), 40, a)
-    paste_alpha(ov, s1, (W - s1.width) / 2, 720 - p1 + (1 - a) * 20, a)
+    paste_alpha(ov, s1, (W - s1.width) / 2, 600 - p1 + (1 - a) * 20, a)
     a2 = ease_out((t - BRAND_T - 0.2) / 0.4)
     im = s2 if a2 > 0.7 else s2.filter(ImageFilter.GaussianBlur(8 * (1 - a2)))
-    paste_alpha(ov, im, (W - s2.width) / 2, 820 - p2 + (1 - a2) * 24, a2)
+    paste_alpha(ov, im, (W - s2.width) / 2, 700 - p2 + (1 - a2) * 24, a2)
 
 # ---------------- зумы ----------------
 ZC = (540, 1180)
