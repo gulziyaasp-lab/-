@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<style>
+  @font-face{font-family:Osw;src:url(__NPM__/fontsource-oswald-5.1.0/package/files/oswald-cyrillic-700-normal.woff2);font-weight:700}
+  @font-face{font-family:Osw;src:url(__NPM__/fontsource-oswald-5.1.0/package/files/oswald-latin-700-normal.woff2);font-weight:700}
+  @font-face{font-family:IT;src:url(__NPM__/fontsource-inter-tight-5.1.0/package/files/inter-tight-cyrillic-800-normal.woff2);font-weight:800}
+  @font-face{font-family:IT;src:url(__NPM__/fontsource-inter-tight-5.1.0/package/files/inter-tight-latin-800-normal.woff2);font-weight:800}
+  @font-face{font-family:IT;src:url(__NPM__/fontsource-inter-tight-5.1.0/package/files/inter-tight-cyrillic-700-normal.woff2);font-weight:700}
+  @font-face{font-family:IT;src:url(__NPM__/fontsource-inter-tight-5.1.0/package/files/inter-tight-latin-700-normal.woff2);font-weight:700}
+  :root{--blue:#1A6DFF;--ink:#16171B;--muted:#5D6270}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden}
+  #stage{position:absolute;inset:0;transform-origin:50% 45%}
+  body{background:radial-gradient(ellipse 85% 55% at 50% 40%,#ffffff 0%,#f1f2f4 50%,#d9dbdf 100%);font-family:IT;color:var(--ink);position:relative}
+  .blob{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(26,109,255,.10),rgba(26,109,255,0) 70%)}
+  header{position:absolute;top:120px;left:0;right:0;text-align:center}
+  .kick{font-weight:800;font-size:46px;letter-spacing:-.035em;color:var(--muted)}
+  h1{font-family:Osw;font-weight:700;text-transform:uppercase;font-size:140px;line-height:.98;letter-spacing:-.02em;margin-top:6px}
+  h1 span{color:var(--blue)}
+  .pill{display:inline-block;background:var(--blue);color:#fff;font-weight:800;font-size:40px;letter-spacing:-.03em;padding:4px 20px 9px;border-radius:12px;
+    transform:rotate(-3deg);box-shadow:0 10px 26px rgba(26,109,255,.35)}
+  header .pill{margin-top:18px}
+  .rows{position:absolute;top:590px;left:70px;right:70px}
+  .row{position:relative;height:204px;margin-bottom:14px;display:flex;align-items:center}
+  .row.r{flex-direction:row-reverse}
+  .ph{width:330px;height:192px;border-radius:30px;overflow:hidden;flex:none;box-shadow:0 22px 46px rgba(20,30,60,.28),0 4px 12px rgba(20,30,60,.16)}
+  .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .row.l .ph{transform:rotate(-4deg)} .row.r .ph{transform:rotate(4deg)}
+  .tx{flex:1;min-width:0;padding:0 34px}
+  .row.r .tx{text-align:right}
+  .age{font-family:Osw;font-weight:700;font-size:88px;line-height:.9;letter-spacing:-.02em;color:var(--blue);text-transform:uppercase}
+  .age small{font-size:52px;color:var(--ink)}
+  .why{display:inline-block;margin:10px 0 8px;font-weight:800;font-size:28px;letter-spacing:-.02em;color:#fff;background:var(--ink);padding:2px 14px 6px;border-radius:10px}
+  .where{white-space:nowrap;font-weight:800;font-size:40px;letter-spacing:-.035em;line-height:1.12}
+  .where i{font-style:normal;color:var(--blue);padding:0 6px}
+  footer{position:absolute;left:0;right:0;top:1712px;text-align:center}
+  footer .s{font-weight:800;font-size:40px;letter-spacing:-.035em;color:var(--ink);margin-bottom:12px}
+  footer .pill{font-size:46px}
+</style></head>
+<body>
+<div id="stage">
+<div class="blob" style="width:900px;height:900px;left:-380px;top:-260px"></div>
+<div class="blob" style="width:1000px;height:1000px;right:-460px;top:900px"></div>
+
+<header>
+  <div class="kick">шпаргалка по возрасту</div>
+  <h1>Куда лететь<br><span>с ребёнком?</span></h1>
+  <div class="pill">сохрани, чтобы не потерять</div>
+</header>
+
+<div class="rows">
+  <div class="row l"><div class="ph"><img data-clip="31005"></div>
+    <div class="tx"><div class="age">1–3 <small>года</small></div><div class="why">короткий перелёт · всё включено</div>
+      <div class="where">ОАЭ<i>·</i>Египет<i>·</i>Катар</div></div></div>
+  <div class="row r"><div class="ph"><img data-clip="48812"></div>
+    <div class="tx"><div class="age">4–6 <small>лет</small></div><div class="why">аквапарки · пологий вход в море</div>
+      <div class="where">Турция<i>·</i>Хайнань<i>·</i>Кипр</div></div></div>
+  <div class="row l"><div class="ph"><img data-clip="11046"></div>
+    <div class="tx"><div class="age">7–10 <small>лет</small></div><div class="why">экзотика · экскурсии</div>
+      <div class="where">Таиланд<i>·</i>Вьетнам<i>·</i>Бали</div></div></div>
+  <div class="row r"><div class="ph"><img data-clip="1573"></div>
+    <div class="tx"><div class="age">11–14 <small>лет</small></div><div class="why">снорклинг · океан</div>
+      <div class="where">Мальдивы<i>·</i>Маврикий<i>·</i>Шри-Ланка</div></div></div>
+  <div class="row l"><div class="ph"><img data-clip="11165"></div>
+    <div class="tx"><div class="age">15+ <small>лет</small></div><div class="why">сафари · большие впечатления</div>
+      <div class="where">Танзания + Занзибар<i>·</i>ЮАР<i>·</i>Япония</div></div></div>
+</div>
+
+<footer>
+  <div class="s">не знаете, что выбрать?</div>
+  <div class="pill">пишите в Direct — подберём тур</div>
+</footer>
+</div>
+<script>
+// Анимация по времени: render(t). Кадры видео в карточках — FRAMES/<clip>/NNNN.jpg
+const FRAMES = '__FRAMES__', FPS = 30;
+const clamp = (x,a=0,b=1) => Math.max(a, Math.min(b, x)), ease = x => 1 - Math.pow(1 - clamp(x), 3);
+const back = x => { x = clamp(x); const c = 1.5; return 1 + (c+1)*Math.pow(x-1,3) + c*Math.pow(x-1,2); };
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+// появление «из размытия»: масштаб 1.25→1, blur 18→0
+function blurIn(e, t, t0, dur = .32) { const p = (t - t0) / dur;
+  e.style.opacity = clamp(p * 1.6); e.style.transform = `scale(${1.25 - .25*ease(p)})`; e.style.filter = p < 1 ? `blur(${(1-clamp(p))*18}px)` : 'none'; }
+// «шлепок» плашки: 0.6→1 с перелётом, наклон −3°
+function slap(e, t, t0, extra = 1) { const p = (t - t0) / .22; e.style.opacity = clamp(p * 2); e.style.transform = `rotate(-3deg) scale(${(.6 + .4*back(p)) * extra})`; }
+const ROWS_AT = [0, 1, 2, 3, 4].map(i => 1.75 + i * 1.15);
+window.render = async t => {
+  $('#stage').style.transform = `scale(${1 + .025 * t / 14})`;
+  // шапка
+  blurIn($('.kick'), t, .15);
+  const h = $('h1'); if (!h.dataset.split) { const [l1, l2] = h.innerHTML.split('<br>'); h.innerHTML = `<div class="hl">${l1}</div><div class="hl">${l2}</div>`; h.dataset.split = 1; }
+  $$('.hl').forEach((e, i) => blurIn(e, t, .35 + i * .3, .4));
+  slap($('header .pill'), t, 1.15);
+  // строки: карточка влетает сбоку, затем возраст, причина, страны
+  const loads = [];
+  $$('.row').forEach((r, i) => {
+    const t0 = ROWS_AT[i], side = r.classList.contains('l') ? -1 : 1, ph = r.querySelector('.ph');
+    const p = back((t - t0) / .55), q = clamp((t - t0) / .25);
+    ph.style.opacity = q; ph.style.filter = q < 1 ? `blur(${(1-q)*12}px)` : 'none';
+    ph.style.transform = `translateX(${side * (1 - clamp(p)) * 520}px) rotate(${(side < 0 ? -4 : 4) + side * (1 - clamp(p)) * 18}deg) scale(${.9 + .1*clamp(p)})`;
+    blurIn(r.querySelector('.age'), t, t0 + .15);
+    slap(r.querySelector('.why'), t, t0 + .38);
+    const w = r.querySelector('.where'), pw = (t - t0 - .52) / .3;
+    w.style.opacity = clamp(pw * 1.6); w.style.transform = `translateY(${(1 - ease(pw)) * 24}px)`;
+    // видео в карточке играет с момента появления
+    const img = r.querySelector('img'), f = Math.min(449, Math.max(1, Math.floor((t - t0 + .2) * FPS) + 1));
+    const src = `${FRAMES}/${img.dataset.clip}/${String(f).padStart(4, '0')}.jpg`;
+    if (img.dataset.src !== src) { img.dataset.src = src; img.src = src; loads.push(img.decode().catch(() => {})); }
+  });
+  // финал: вопрос + пульсирующая плашка
+  const tf = ROWS_AT[4] + .9;
+  blurIn($('footer .s'), t, tf);
+  const pulse = 1 + .035 * Math.sin((t - tf - .6) * 5.5) * clamp(t - tf - .6);
+  slap($('footer .pill'), t, tf + .35, pulse);
+  await Promise.all(loads);
+};
+window.POPS = [1.15, ...ROWS_AT, ...ROWS_AT.map(x => x + .38), ROWS_AT[4] + 1.25];
+document.fonts.ready.then(() => { $$('.where').forEach(w => { const max = w.parentElement.clientWidth - 70;
+  if (w.scrollWidth > max) w.style.fontSize = (40 * max / w.scrollWidth) + 'px'; }); render(0).then(() => document.body.dataset.ready = 1); });
+</script>
+</body></html>
