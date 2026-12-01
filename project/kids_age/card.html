@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<style>
+  @font-face{font-family:Osw;src:url(__NPM__/fontsource-oswald-5.1.0/package/files/oswald-cyrillic-700-normal.woff2);font-weight:700}
+  @font-face{font-family:Osw;src:url(__NPM__/fontsource-oswald-5.1.0/package/files/oswald-latin-700-normal.woff2);font-weight:700}
+  @font-face{font-family:IT;src:url(__NPM__/fontsource-inter-tight-5.1.0/package/files/inter-tight-cyrillic-800-normal.woff2);font-weight:800}
+  @font-face{font-family:IT;src:url(__NPM__/fontsource-inter-tight-5.1.0/package/files/inter-tight-latin-800-normal.woff2);font-weight:800}
+  @font-face{font-family:IT;src:url(__NPM__/fontsource-inter-tight-5.1.0/package/files/inter-tight-cyrillic-700-normal.woff2);font-weight:700}
+  @font-face{font-family:IT;src:url(__NPM__/fontsource-inter-tight-5.1.0/package/files/inter-tight-latin-700-normal.woff2);font-weight:700}
+  :root{--blue:#1A6DFF;--ink:#16171B;--muted:#5D6270}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden}
+  body{background:radial-gradient(ellipse 85% 55% at 50% 40%,#ffffff 0%,#f1f2f4 50%,#d9dbdf 100%);font-family:IT;color:var(--ink);position:relative}
+  .blob{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(26,109,255,.10),rgba(26,109,255,0) 70%)}
+  header{position:absolute;top:120px;left:0;right:0;text-align:center}
+  .kick{font-weight:800;font-size:46px;letter-spacing:-.035em;color:var(--muted)}
+  h1{font-family:Osw;font-weight:700;text-transform:uppercase;font-size:140px;line-height:.98;letter-spacing:-.02em;margin-top:6px}
+  h1 span{color:var(--blue)}
+  .pill{display:inline-block;background:var(--blue);color:#fff;font-weight:800;font-size:40px;letter-spacing:-.03em;padding:4px 20px 9px;border-radius:12px;
+    transform:rotate(-3deg);box-shadow:0 10px 26px rgba(26,109,255,.35)}
+  header .pill{margin-top:18px}
+  .rows{position:absolute;top:590px;left:70px;right:70px}
+  .row{position:relative;height:204px;margin-bottom:14px;display:flex;align-items:center}
+  .row.r{flex-direction:row-reverse}
+  .ph{width:330px;height:192px;border-radius:30px;overflow:hidden;flex:none;box-shadow:0 22px 46px rgba(20,30,60,.28),0 4px 12px rgba(20,30,60,.16)}
+  .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .row.l .ph{transform:rotate(-4deg)} .row.r .ph{transform:rotate(4deg)}
+  .tx{flex:1;min-width:0;padding:0 34px}
+  .row.r .tx{text-align:right}
+  .age{font-family:Osw;font-weight:700;font-size:88px;line-height:.9;letter-spacing:-.02em;color:var(--blue);text-transform:uppercase}
+  .age small{font-size:52px;color:var(--ink)}
+  .why{display:inline-block;margin:10px 0 8px;font-weight:800;font-size:28px;letter-spacing:-.02em;color:#fff;background:var(--ink);padding:2px 14px 6px;border-radius:10px}
+  .where{white-space:nowrap;font-weight:800;font-size:40px;letter-spacing:-.035em;line-height:1.12}
+  .where i{font-style:normal;color:var(--blue);padding:0 6px}
+  footer{position:absolute;left:0;right:0;top:1712px;text-align:center}
+  footer .s{font-weight:800;font-size:40px;letter-spacing:-.035em;color:var(--ink);margin-bottom:12px}
+  footer .pill{font-size:46px}
+</style></head>
+<body>
+<div class="blob" style="width:900px;height:900px;left:-380px;top:-260px"></div>
+<div class="blob" style="width:1000px;height:1000px;right:-460px;top:900px"></div>
+
+<header>
+  <div class="kick">шпаргалка по возрасту</div>
+  <h1>Куда лететь<br><span>с ребёнком?</span></h1>
+  <div class="pill">сохрани, чтобы не потерять</div>
+</header>
+
+<div class="rows">
+  <div class="row l"><div class="ph"><img src="img/31005_0.6.jpg"></div>
+    <div class="tx"><div class="age">1–3 <small>года</small></div><div class="why">короткий перелёт · всё включено</div>
+      <div class="where">ОАЭ<i>·</i>Египет<i>·</i>Катар</div></div></div>
+  <div class="row r"><div class="ph"><img src="img/48812_0.25.jpg"></div>
+    <div class="tx"><div class="age">4–6 <small>лет</small></div><div class="why">аквапарки · пологий вход в море</div>
+      <div class="where">Турция<i>·</i>Хайнань<i>·</i>Кипр</div></div></div>
+  <div class="row l"><div class="ph"><img src="img/11046_0.25.jpg"></div>
+    <div class="tx"><div class="age">7–10 <small>лет</small></div><div class="why">экзотика · экскурсии</div>
+      <div class="where">Таиланд<i>·</i>Вьетнам<i>·</i>Бали</div></div></div>
+  <div class="row r"><div class="ph"><img src="img/1573_0.25.jpg"></div>
+    <div class="tx"><div class="age">11–14 <small>лет</small></div><div class="why">снорклинг · океан</div>
+      <div class="where">Мальдивы<i>·</i>Маврикий<i>·</i>Шри-Ланка</div></div></div>
+  <div class="row l"><div class="ph"><img src="img/11165_0.6.jpg"></div>
+    <div class="tx"><div class="age">15+ <small>лет</small></div><div class="why">сафари · большие впечатления</div>
+      <div class="where">Танзания + Занзибар<i>·</i>ЮАР<i>·</i>Япония</div></div></div>
+</div>
+
+<footer>
+  <div class="s">не знаете, что выбрать?</div>
+  <div class="pill">пишите в Direct — подберём тур</div>
+</footer>
+<script>
+  // вписать длинные строки в свою колонку
+  document.fonts.ready.then(() => { document.querySelectorAll('.where').forEach(w => { const max = w.parentElement.clientWidth - 70;
+    if (w.scrollWidth > max) w.style.fontSize = (40 * max / w.scrollWidth) + 'px'; }); document.body.dataset.ready = 1; });
+</script>
+</body></html>
