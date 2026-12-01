@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<style>
+  @font-face{font-family:Osw;src:url(__NPM__/fontsource-oswald-5.1.0/package/files/oswald-cyrillic-700-normal.woff2);font-weight:700}
+  @font-face{font-family:Osw;src:url(__NPM__/fontsource-oswald-5.1.0/package/files/oswald-latin-700-normal.woff2);font-weight:700}
+  @font-face{font-family:IT;src:url(__NPM__/fontsource-inter-tight-5.1.0/package/files/inter-tight-cyrillic-800-normal.woff2);font-weight:800}
+  @font-face{font-family:IT;src:url(__NPM__/fontsource-inter-tight-5.1.0/package/files/inter-tight-latin-800-normal.woff2);font-weight:800}
+  :root{--blue:#1A6DFF}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
+  #white{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse 80% 55% at 50% 45%,#ffffff 0%,#f1f2f4 45%,#d6d8dc 100%)}
+  #white .blob{position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(190,198,210,.55),rgba(190,198,210,0) 70%)}
+  #wipe{position:absolute;inset:0;background:#f4f5f7;opacity:0}
+  .card{position:absolute;left:0;top:0;width:470px;height:836px;border-radius:40px;overflow:hidden;background:#ccc;
+    box-shadow:0 30px 70px rgba(20,30,60,.35),0 6px 18px rgba(20,30,60,.2);transform-origin:50% 50%}
+  .card img{width:100%;height:100%;object-fit:cover;display:block}
+  .block{position:absolute;left:100px;right:100px;text-align:center}
+  .ln{display:table;margin:0 auto;white-space:nowrap;will-change:transform,filter,opacity}
+  .s{font-family:IT;font-weight:800;font-size:56px;letter-spacing:-.035em;line-height:1.1;text-transform:lowercase}
+  .b,.bb{font-family:Osw;font-weight:700;font-size:190px;letter-spacing:-.02em;line-height:.98;text-transform:uppercase}
+  .p{font-family:IT;font-weight:800;font-size:58px;letter-spacing:-.03em;color:#fff;background:var(--blue);padding:4px 22px 10px;border-radius:12px;margin-top:14px;
+    box-shadow:0 10px 30px rgba(26,109,255,.35)}
+  .th .s,.th .b{color:#141416;text-shadow:0 0 22px rgba(255,255,255,.9),0 0 6px rgba(255,255,255,.8)}
+  .th .bb{color:var(--blue);text-shadow:0 0 22px rgba(255,255,255,.9)}
+  .full .s,.full .b,.full .bb{color:#fff;text-shadow:0 4px 28px rgba(0,0,0,.55),0 1px 4px rgba(0,0,0,.45)}
+  .wh .s{color:#1b1c20}
+  .wh .b,.wh .bb{color:var(--blue)}
+  .stars{display:flex;gap:14px;justify-content:center;margin:8px 0}
+  .stars svg{width:74px;height:74px;filter:drop-shadow(0 6px 14px rgba(26,109,255,.35))}
+</style></head>
+<body>
+<div id="white"><div class="blob" id="blob1"></div><div class="blob" id="blob2"></div><div id="cards"></div></div>
+<div id="wipe"></div>
+<div id="texts"></div>
+<script>
+const E = __EDIT__, CARDS = '__CARDS__', FPS = 30, DUR = __DUR__;
+const clamp = (x,a=0,b=1) => Math.max(a, Math.min(b, x)), ease = x => 1 - Math.pow(1 - clamp(x), 3);
+const back = x => { x = clamp(x); const c = 1.5; return 1 + (c+1)*Math.pow(x-1,3) + c*Math.pow(x-1,2); };
+const VIS = E.vis; VIS[VIS.length-1][1] = DUR;
+const visAt = t => Math.max(0, VIS.findIndex(v => t >= v[0] && t < v[1]));
+const STAR = '<svg viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z" fill="#1A6DFF"/></svg>';
+
+// ---- текстовые блоки: маленькая строка над крупной, плашка внизу; каждая строка — в момент своего слова ----
+const TX = document.getElementById('texts');
+const blocks = E.text.map((B, k) => {
+  const start = B[0][0], next = E.text[k+1] ? E.text[k+1][0][0] : DUR;
+  const v = VIS[visAt(start + .01)], end = Math.min(next - .02, v[1]);
+  const theme = v[2] === 'TH' ? 'th' : v[2] === 'FULL' ? 'full' : 'wh';
+  const d = document.createElement('div'); d.className = 'block ' + theme;
+  const order = {s: 0, stars: 1, b: 2, bb: 2, p: 3};
+  const lines = B.map(([t, kind, txt]) => ({t, kind, txt})).sort((x, y) => order[x.kind] - order[y.kind] || x.t - y.t);
+  lines.forEach(L => { const e = document.createElement('div'); e.className = 'ln ' + (L.kind === 'stars' ? 'stars' : L.kind);
+    e.innerHTML = L.kind === 'stars' ? STAR.repeat(5) : L.txt; d.appendChild(e); L.el = e; });
+  TX.appendChild(d); d.style.display = 'none';
+  return {d, lines, start, end, theme, vk: v[2]};
+});
+function layout(bl) {   // вписать в 880 px; в белой сцене плашка — под карточками
+  bl.lines.forEach(L => { if (L.kind === 'stars') return; const w = L.el.scrollWidth, fs = parseFloat(getComputedStyle(L.el).fontSize);
+    if (w > 880) L.el.style.fontSize = (fs * 880 / w) + 'px'; });
+  if (bl.vk === 'WHITE') {
+    bl.d.style.top = '230px'; const p = bl.lines.find(L => L.kind === 'p');
+    if (p) { p.el.style.position = 'absolute'; p.el.style.left = '50%'; p.el.style.top = '1180px'; p.el.dataset.abs = 1; }
+  } else bl.d.style.top = (bl.theme === 'th' ? 215 : 300) + 'px';
+  bl.laid = 1;
+}
+
+// ---- карточки ----
+const CW = document.getElementById('cards'), cardEls = {};
+VIS.forEach((v, k) => { if (v[2] !== 'WHITE') return;
+  cardEls[k] = [0, 1, 2].map(() => { const c = document.createElement('div'); c.className = 'card'; c.innerHTML = '<img>'; CW.appendChild(c); c.style.display = 'none'; return c; }); });
+const POS = [[300, 1010, -10, .84, 1], [540, 960, 0, 1, 3], [780, 1010, 10, .84, 2]];   // x, y, поворот, масштаб, слой
+
+window.render = async t => {
+  const vi = visAt(t), v = VIS[vi], kind = v[2], a = v[0], b = v[1];
+  const W = document.getElementById('white'), wipe = document.getElementById('wipe');
+  // белая сцена: вход белым кругом из правого нижнего угла
+  if (kind === 'WHITE') {
+    const p = ease((t - a) / .32), R = 2400 * p;
+    W.style.opacity = 1; W.style.webkitMaskImage = p < 1 ? `radial-gradient(circle ${R}px at 1080px 1920px, #000 99%, transparent 100%)` : 'none';
+    document.getElementById('blob1').style.transform = `translate(${-300 + 120*Math.sin(t*.7)}px, ${-200 + 80*Math.cos(t*.5)}px)`;
+    document.getElementById('blob2').style.transform = `translate(${500 + 100*Math.cos(t*.6)}px, ${1300 + 90*Math.sin(t*.8)}px)`;
+  } else W.style.opacity = 0;
+  // выход из белой сцены в модель — «диафрагма» вокруг головы
+  const prev = VIS[vi - 1];
+  if (prev && prev[2] === 'WHITE' && kind === 'TH' && t - a < .5) {
+    const p = ease((t - a) / .5), R = 60 + 2200 * p * p;
+    wipe.style.opacity = 1; wipe.style.webkitMaskImage = `radial-gradient(circle ${R}px at 540px 760px, transparent 99%, #000 100%)`;
+  } else wipe.style.opacity = 0;
+  // карточки: вылет снизу из размытия веером, лёгкое парение, внутри — видео
+  const loads = [];
+  Object.entries(cardEls).forEach(([k, els]) => {
+    const on = +k === vi; els.forEach(c => c.style.display = on ? 'block' : 'none'); if (!on) return;
+    const d = b - a, f = Math.min(Math.floor((t - a) * FPS) + 1, Math.round(d * FPS) + 5);
+    els.forEach((c, i) => {
+      const [x, y, r, s, z] = POS[i], st = .06 + [.08, 0, .14][i], p = back((t - a - st) / .55), q = clamp((t - a - st) / .3);
+      const drift = (t - a) * [-8, 0, 8][i], fl = 10 * Math.sin((t - a) * 1.6 + i);
+      c.style.zIndex = z; c.style.opacity = q;
+      c.style.transform = `translate(${x - 235 + drift}px, ${y - 418 + (1 - p) * 900 + fl}px) rotate(${r * (.4 + .6*clamp(p)) + (1-clamp(p))*(i-1)*20}deg) scale(${s * (1 + .04 * (t - a) / d)})`;
+      c.style.filter = q < 1 ? `blur(${(1-q)*10}px)` : 'none';
+      const img = c.querySelector('img'), src = `${CARDS}/${String(k).padStart(2,'0')}_${i}/${String(f).padStart(4,'0')}.jpg`;
+      if (img.dataset.src !== src) { img.dataset.src = src; img.src = src; loads.push(img.decode().catch(() => {})); }
+    });
+  });
+  // текст: строка — из размытия и масштаба 1.25→1, плашка — «шлепком» с наклоном
+  blocks.forEach(bl => {
+    const on = t >= bl.start - .02 && t < bl.end; bl.d.style.display = on ? 'block' : 'none'; if (!on) return;
+    if (!bl.laid) layout(bl);
+    const out = clamp((bl.end - t) / .12);
+    bl.lines.forEach(L => {
+      const p = (t - L.t) / (L.kind === 'p' ? .22 : .3), e = L.el, base = e.dataset.abs ? 'translateX(-50%) ' : '';
+      if (L.kind === 'stars') { [...e.children].forEach((sv, i) => { const q = (t - L.t - i*.18) / .3; sv.style.opacity = clamp(q*2) * out; sv.style.transform = `scale(${back(q)})`; }); return; }
+      e.style.opacity = clamp(p * 1.6) * out;
+      if (L.kind === 'p') { e.style.transform = base + `rotate(-3deg) scale(${.6 + .4*back(p)})`; e.style.filter = 'none'; }
+      else { e.style.transform = base + `scale(${1.25 - .25*ease(p)}) translateY(${(1-ease(p))*-10}px)`; e.style.filter = p < 1 ? `blur(${(1-clamp(p))*18}px)` : 'none'; }
+    });
+  });
+  await Promise.all(loads);
+};
+</script>
+</body></html>
