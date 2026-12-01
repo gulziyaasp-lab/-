@@ -52,7 +52,7 @@ for k, s in enumerate(E["vis"]):
         for i, (cs, ss) in enumerate(s[3]):
             o = os.path.join(cards, f"{k:02d}_{i}"); os.makedirs(o)
             run("-ss", str(ss), "-i", src(cs), "-an", "-frames:v", str(n + 6), "-vf",
-                "fps=30,scale=540:960:force_original_aspect_ratio=increase,crop=540:960,eq=contrast=1.04:saturation=1.08", "-q:v", "3", os.path.join(o, "%04d.jpg"))
+                "fps=30,scale=540:960:force_original_aspect_ratio=increase,crop=540:960,eq=contrast=1.04:saturation=1.08,tpad=stop=-1:stop_mode=clone", "-q:v", "3", os.path.join(o, "%04d.jpg"))
 open(f"{T}/l.txt", "w").writelines(lst)
 run("-f", "concat", "-safe", "0", "-i", f"{T}/l.txt", "-c", "copy", os.path.join(WD, "bg.mp4"))
 shutil.rmtree(T)
