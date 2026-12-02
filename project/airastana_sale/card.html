@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<style>
+  @font-face{font-family:Osw;src:url(__NPM__/fontsource-oswald-5.1.0/package/files/oswald-cyrillic-700-normal.woff2);font-weight:700}
+  @font-face{font-family:Osw;src:url(__NPM__/fontsource-oswald-5.1.0/package/files/oswald-latin-700-normal.woff2);font-weight:700}
+  @font-face{font-family:IT;src:url(__NPM__/fontsource-inter-tight-5.1.0/package/files/inter-tight-cyrillic-800-normal.woff2);font-weight:800}
+  @font-face{font-family:IT;src:url(__NPM__/fontsource-inter-tight-5.1.0/package/files/inter-tight-latin-800-normal.woff2);font-weight:800}
+  :root{--blue:#1A6DFF;--ink:#16171B;--muted:#5D6270}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden}
+  body{background:radial-gradient(ellipse 85% 55% at 50% 42%,#ffffff 0%,#f1f2f4 50%,#d9dbdf 100%);font-family:IT;color:var(--ink);position:relative}
+  .blob{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(26,109,255,.12),rgba(26,109,255,0) 70%)}
+  .c{position:absolute;left:0;right:0;text-align:center}
+  .ln{display:table;margin:0 auto;white-space:nowrap}
+  .s{font-weight:800;font-size:48px;letter-spacing:-.035em;color:var(--muted)}
+  .b{font-family:Osw;font-weight:700;text-transform:uppercase;font-size:150px;line-height:.98;letter-spacing:-.02em}
+  .bl{color:var(--blue)}
+  .hero{font-family:Osw;font-weight:700;color:var(--blue);line-height:.86;letter-spacing:-.03em;display:flex;align-items:flex-start;justify-content:center}
+  .hero .do{font-size:80px;margin:34px 12px 0 0;color:var(--ink)}
+  .hero .n{font-size:330px;text-shadow:0 24px 60px rgba(26,109,255,.25)}
+  .pill{display:inline-block;background:var(--blue);color:#fff;font-weight:800;font-size:48px;letter-spacing:-.03em;padding:5px 24px 11px;border-radius:13px;
+    transform:rotate(-3deg);box-shadow:0 12px 30px rgba(26,109,255,.35)}
+  .card{position:absolute;width:300px;height:420px;border-radius:34px;overflow:hidden;box-shadow:0 26px 60px rgba(20,30,60,.3),0 5px 14px rgba(20,30,60,.16)}
+  .card img{width:100%;height:100%;object-fit:cover;display:block}
+  .info{display:flex;gap:22px;justify-content:center}
+  .box{background:#fff;border-radius:28px;padding:22px 30px 26px;box-shadow:0 16px 40px rgba(20,30,60,.12);text-align:left;min-width:420px}
+  .box .k{font-weight:800;font-size:30px;letter-spacing:-.02em;color:var(--muted)}
+  .box .v{font-family:Osw;font-weight:700;font-size:72px;line-height:1.02;text-transform:uppercase;margin-top:4px}
+  .box.dark{background:var(--ink);color:#fff} .box.dark .k{color:rgba(255,255,255,.6)}
+  .cta{font-weight:800;font-size:40px;letter-spacing:-.03em;line-height:1.25}
+</style></head>
+<body>
+<div class="blob" style="width:900px;height:900px;left:-380px;top:-280px"></div>
+<div class="blob" style="width:1000px;height:1000px;right:-460px;top:880px"></div>
+
+<div class="c" style="top:120px">
+  <div class="ln s">Air Astana объявляет</div>
+  <div class="ln b">Глобальная</div>
+  <div class="ln b bl">распродажа</div>
+</div>
+
+<!-- карточки веером за цифрой -->
+<div class="card" style="left:70px;top:610px;transform:rotate(-9deg)"><img src="img/c7179.jpg"></div>
+<div class="card" style="right:70px;top:610px;transform:rotate(9deg)"><img src="img/lagoon.jpg"></div>
+<div class="card" style="left:390px;top:570px;z-index:1"><img src="img/dubai.jpg"></div>
+
+<div class="c" style="top:900px;z-index:2">
+  <div class="hero"><span class="do">до</span><span class="n">−38%</span></div>
+  <div class="pill" style="margin-top:8px">на международные направления</div>
+</div>
+
+<div class="c" style="top:1360px">
+  <div class="info">
+    <div class="box dark"><div class="k">акция действует</div><div class="v">до 8 декабря</div></div>
+    <div class="box"><div class="k">период путешествий</div><div class="v bl">11.01 — 03.03</div></div>
+  </div>
+</div>
+
+<div class="c" style="top:1600px">
+  <div class="ln cta">бронируйте на сайте или в приложении Air Astana</div>
+  <div class="pill" style="margin-top:20px;font-size:44px">успейте до 8 декабря ✈</div>
+</div>
+<script>
+  document.fonts.ready.then(() => { document.querySelectorAll('.ln').forEach(e => { const w = e.scrollWidth, fs = parseFloat(getComputedStyle(e).fontSize);
+    if (w > 940) e.style.fontSize = (fs * 940 / w) + 'px'; }); document.body.dataset.ready = 1; });
+</script>
+</body></html>
