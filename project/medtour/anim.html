@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<style>
+  @font-face{font-family:Osw;src:url(__NPM__/fontsource-oswald-5.1.0/package/files/oswald-cyrillic-700-normal.woff2);font-weight:700}
+  @font-face{font-family:Osw;src:url(__NPM__/fontsource-oswald-5.1.0/package/files/oswald-latin-700-normal.woff2);font-weight:700}
+  @font-face{font-family:IT;src:url(__NPM__/fontsource-inter-tight-5.1.0/package/files/inter-tight-cyrillic-800-normal.woff2);font-weight:800}
+  @font-face{font-family:IT;src:url(__NPM__/fontsource-inter-tight-5.1.0/package/files/inter-tight-latin-800-normal.woff2);font-weight:800}
+  @font-face{font-family:IT;src:url(__NPM__/fontsource-inter-tight-5.1.0/package/files/inter-tight-cyrillic-600-normal.woff2);font-weight:600}
+  @font-face{font-family:IT;src:url(__NPM__/fontsource-inter-tight-5.1.0/package/files/inter-tight-latin-600-normal.woff2);font-weight:600}
+  @font-face{font-family:IT;src:url(__NPM__/fontsource-inter-tight-5.1.0/package/files/inter-tight-cyrillic-300-normal.woff2);font-weight:300}
+  @font-face{font-family:IT;src:url(__NPM__/fontsource-inter-tight-5.1.0/package/files/inter-tight-latin-300-normal.woff2);font-weight:300}
+  :root{--blue:#1A6DFF;--ice:#BFE0FF}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:#05070c;font-family:IT;color:#fff}
+  #base{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 40%}
+  #vig{position:absolute;inset:0;background:radial-gradient(ellipse 75% 60% at 50% 42%,rgba(0,0,0,0) 40%,rgba(0,0,0,.7) 100%),linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 55%,rgba(0,0,0,.75))}
+  /* экран блокировки */
+  #lock{position:absolute;inset:0;opacity:0}
+  #lock .date{position:absolute;top:150px;width:100%;text-align:center;font-weight:600;font-size:40px;color:rgba(255,255,255,.75)}
+  #lock .time{position:absolute;top:190px;width:100%;text-align:center;font-weight:300;font-size:220px;letter-spacing:-.02em;color:rgba(255,255,255,.78)}
+  .notif{position:absolute;left:70px;right:70px;top:470px;border-radius:40px;padding:26px 30px;display:flex;gap:24px;align-items:center;
+    background:rgba(40,44,56,.55);backdrop-filter:blur(30px) saturate(1.4);-webkit-backdrop-filter:blur(30px);border:1.5px solid rgba(255,255,255,.14);
+    box-shadow:0 20px 60px rgba(0,0,0,.45);opacity:0}
+  .notif .ic{width:92px;height:92px;border-radius:22px;flex:none;background:linear-gradient(145deg,#3b8cff,#1A6DFF);display:flex;align-items:center;justify-content:center}
+  .notif .ic svg{width:54px;height:54px}
+  .notif .tx{flex:1;min-width:0}
+  .notif .h{display:flex;justify-content:space-between;font-weight:600;font-size:30px;color:rgba(255,255,255,.65)}
+  .notif .h b{color:#fff;font-weight:800}
+  .notif .m{font-weight:600;font-size:36px;line-height:1.2;margin-top:4px}
+  /* хромированный текст с бликом */
+  .chrome{position:absolute;left:60px;right:60px;text-align:center;opacity:0}
+  .chrome .c{display:table;margin:0 auto;white-space:nowrap;font-family:Osw;font-weight:700;text-transform:uppercase;letter-spacing:.01em;line-height:1;
+    background:linear-gradient(100deg,#8e99ab 0%,#ffffff 18%,#cfd8e6 32%,#7f8a9c 45%,#ffffff var(--g),#dbe4f2 72%,#8e99ab 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(150,200,255,.45)) drop-shadow(0 4px 10px rgba(0,0,0,.6))}
+  .chrome .s{display:table;margin:10px auto 0;font-weight:800;font-size:44px;letter-spacing:-.03em;color:#e9f1ff;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+  /* карусель */
+  #stage{position:absolute;left:0;top:0;width:1080px;height:1920px;perspective:1700px;perspective-origin:50% 720px;opacity:0}
+  #ring{position:absolute;left:540px;top:720px;transform-style:preserve-3d}
+  .gc{position:absolute;left:-180px;top:-320px;width:360px;height:640px;border-radius:34px;overflow:hidden;
+    border:2px solid rgba(255,255,255,.38);box-shadow:0 0 40px rgba(120,180,255,.25)}
+  .gc img{width:100%;height:100%;object-fit:cover;display:block}
+  .gc .gl{position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 35%,rgba(255,255,255,0) 70%,rgba(255,255,255,.12) 100%)}
+  .gc .num{position:absolute;left:22px;top:14px;font-family:Osw;font-weight:700;font-size:96px;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.6)}
+  /* подпись к болезни */
+  #hud{position:absolute;left:70px;right:70px;top:1260px;text-align:center}
+  .hd{position:absolute;left:0;right:0;opacity:0}
+  .hd .k{font-weight:800;font-size:40px;letter-spacing:-.03em;color:var(--ice)}
+  .hd .n{display:table;margin:0 auto;font-family:Osw;font-weight:700;font-size:118px;line-height:1;text-transform:uppercase;white-space:nowrap;
+    background:linear-gradient(100deg,#9aa6b8 0%,#fff 25%,#c7d1e0 50%,#fff 75%,#9aa6b8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 18px rgba(150,200,255,.4))}
+  .hd .d{font-weight:600;font-size:38px;line-height:1.25;color:#e6eefc;margin-top:12px;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+  .hd .p{display:inline-block;margin-top:18px;font-weight:800;font-size:38px;letter-spacing:-.02em;background:var(--blue);padding:4px 20px 9px;border-radius:12px;
+    box-shadow:0 0 30px rgba(26,109,255,.55);transform:rotate(-2deg)}
+  #end{position:absolute;inset:0;background:#05070c;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  #end .logo{width:220px;height:220px;border-radius:50%;border:3px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;
+    font-family:Osw;font-weight:700;font-size:58px;letter-spacing:.04em;background:radial-gradient(circle at 35% 30%,#2d4f86,#0b1630);box-shadow:0 0 60px rgba(26,109,255,.35)}
+  #end .nm{font-weight:800;font-size:54px;margin-top:34px;letter-spacing:-.02em}
+  #end .sb{font-weight:600;font-size:34px;color:rgba(255,255,255,.6);margin-top:6px}
+  #end .p{margin-top:40px;font-weight:800;font-size:44px;background:var(--blue);padding:6px 26px 11px;border-radius:14px;box-shadow:0 0 40px rgba(26,109,255,.5)}
+  .disc{position:absolute;left:80px;right:80px;bottom:150px;text-align:center;font-weight:600;font-size:24px;color:rgba(255,255,255,.55)}
+</style></head>
+<body>
+<img id="base">
+<div id="vig"></div>
+
+<div id="lock">
+  <div class="date">Среда, 2 декабря</div>
+  <div class="time">21:47</div>
+  <div class="notif" id="n1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div>
+    <div class="tx"><div class="h"><b>Напоминание</b><span>сейчас</span></div><div class="m">Вы не проходили check-up уже 2 года</div></div></div>
+</div>
+
+<div class="chrome" id="c1" style="top:1150px"><div class="c" style="font-size:138px">Вы точно</div><div class="c" style="font-size:138px">здоровы?</div></div>
+<div class="chrome" id="c2" style="top:1180px"><div class="c" style="font-size:190px">5 болезней</div><div class="s">которые годами протекают без симптомов</div></div>
+
+<div id="stage"><div id="ring"></div></div>
+<div id="hud"></div>
+
+<div class="chrome" id="c3" style="top:1080px"><div class="c" style="font-size:120px">Проверьте себя</div><div class="c" style="font-size:150px">вовремя</div>
+  <div class="s">check-up находит это до первых жалоб</div></div>
+<div class="notif" id="n2" style="top:300px"><div class="ic" style="background:linear-gradient(145deg,#38d39f,#13a06f)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+  <div class="tx"><div class="h"><b>Eltour · медтуризм</b><span>сейчас</span></div><div class="m">Подберём клинику и организуем check-up. Пишите в Direct</div></div></div>
+
+<div id="end"><div class="logo">ELTOUR</div><div class="nm">Медицинский туризм</div><div class="sb">check-up · диагностика · лечение</div><div class="p">пишите в Direct</div>
+  <div class="disc">Информация носит ознакомительный характер и не заменяет консультацию врача.</div></div>
+
+<script>
+const FR = '__FRAMES__', FPS = 30, DUR = 26;
+const clamp = (x,a=0,b=1) => Math.max(a, Math.min(b, x)), ease = x => 1 - Math.pow(1 - clamp(x), 3);
+const eio = x => { x = clamp(x); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; };
+const back = x => { x = clamp(x); const c = 1.5; return 1 + (c+1)*Math.pow(x-1,3) + c*Math.pow(x-1,2); };
+const $ = s => document.querySelector(s);
+const D = [
+  {c: '28149', k: 'болезнь №1', n: 'Гипертония', d: 'давление годами высокое — без жалоб,<br>а сердце, сосуды и почки уже страдают', p: 'проверка: измерение давления'},
+  {c: '4711',  k: 'болезнь №2', n: 'Диабет 2 типа', d: 'сахар повреждает сосуды, почки, глаза<br>и нервы — часто без жажды и слабости', p: 'проверка: глюкоза и HbA1c'},
+  {c: '46368', k: 'болезнь №3', n: 'Атеросклероз', d: 'бляшки в артериях растут незаметно —<br>до инфаркта или инсульта', p: 'проверка: холестерин (липидограмма)'},
+  {c: '17456', k: 'болезнь №4', n: 'Болезни почек', d: 'почки теряют функцию без боли<br>и без изменений самочувствия', p: 'проверка: креатинин, СКФ, моча'},
+  {c: '6292',  k: 'болезнь №5', n: 'Жировой гепатоз', d: 'жир в печени копится тихо —<br>часто находят случайно на УЗИ', p: 'проверка: УЗИ и печёночные пробы'},
+];
+const FILL = ['11850', '4733', '6562', '49226', '4766'];
+// кольцо из 10 карточек: болезни через одну
+const RING = []; D.forEach((x, i) => { RING.push({c: x.c, i}); RING.push({c: FILL[i], i: -1}); });
+const R = 600, N = RING.length;
+const ring = $('#ring');
+RING.forEach((r, j) => { const e = document.createElement('div'); e.className = 'gc';
+  e.innerHTML = `<img><div class="gl"></div>${r.i >= 0 ? `<div class="num">${r.i + 1}</div>` : ''}`; ring.appendChild(e); r.el = e; r.ang = j * 360 / N; });
+const hud = $('#hud'); D.forEach(x => { const e = document.createElement('div'); e.className = 'hd';
+  e.innerHTML = `<div class="k">${x.k}</div><div class="n">${x.n}</div><div class="d">${x.d}</div><div class="p">${x.p}</div>`; hud.appendChild(e); x.el = e; });
+// тайминг
+const T_CAR = 5.0, STEP = 3.0, T_END_CAR = T_CAR + 5 * STEP + .3;   // 20.3
+const setSeq = (img, dir, f, loads) => { const src = `${FR}/${dir}/${String(Math.max(1, f)).padStart(4, '0')}.jpg`;
+  if (img.dataset.src !== src) { img.dataset.src = src; img.src = src; loads.push(img.decode().catch(() => {})); } };
+function chrome(el, t, a, b, glareAt) { const p = (t - a) / .45, out = clamp((b - t) / .35);
+  el.style.opacity = clamp(p * 1.5) * out; el.style.transform = `scale(${1.18 - .18*ease(p)}) translateY(${(1-ease(p))*20}px)`;
+  el.style.filter = p < 1 ? `blur(${(1-clamp(p))*16}px)` : 'none';
+  const g = 20 + 140 * clamp((t - glareAt) / 1.1); el.querySelectorAll('.c').forEach(c => c.style.setProperty('--g', g + '%')); }
+function notif(el, t, a, b) { const p = back((t - a) / .5), out = clamp((b - t) / .3);
+  el.style.opacity = clamp((t - a) / .2) * out; el.style.transform = `translateY(${(1 - p) * -120}px) scale(${.92 + .08*clamp(p)})`; }
+
+window.render = async t => {
+  const loads = [];
+  // фон: медленный наезд; во время карусели — темнее и размыт
+  const bg = $('#base'); setSeq(bg, 'base', Math.floor(t * FPS) + 1, loads);
+  const inCar = clamp((t - T_CAR + .3) / .6) * clamp((T_END_CAR + .4 - t) / .6);
+  bg.style.transform = `scale(${1.02 + .08 * t / DUR})`; bg.style.filter = `brightness(${1 - .45*inCar}) blur(${inCar*6}px)`;
+  // 1) экран блокировки + уведомление + «Вы точно здоровы?»
+  $('#lock').style.opacity = clamp(t / .4) * clamp((3.1 - t) / .4) * .95;
+  notif($('#n1'), t, .9, 3.0);
+  chrome($('#c1'), t, 1.5, 3.1, 1.9);
+  // 2) «5 болезней»
+  chrome($('#c2'), t, 3.2, 5.0, 3.6);
+  // 3) карусель
+  const st = $('#stage'); st.style.opacity = clamp((t - T_CAR + .2) / .5) * clamp((T_END_CAR - t) / .5);
+  // поворот: перед каждой болезнью 0.8 с вращения, затем 2.2 с держим
+  let rot = 0; for (let i = 0; i < 5; i++) { const t0 = T_CAR + i * STEP; rot = -(i * 72) - (t < t0 ? 0 : 0);
+    if (t < t0 + .8) { const prevRot = i === 0 ? 90 : -((i - 1) * 72); rot = prevRot + (-(i * 72) - prevRot) * eio((t - t0) / .8); break; } }
+  if (t >= T_CAR + 4 * STEP + .8) rot = -288 - 40 * clamp((t - (T_CAR + 4 * STEP + 2.4)) / 1.2);
+  const lift = 60 * Math.sin(t * .6);
+  ring.style.transform = `translateZ(${-R}px) rotateX(-6deg) rotateY(${rot}deg) translateY(${lift * .1}px)`;
+  RING.forEach(r => { const a = ((r.ang + rot) % 360 + 540) % 360 - 180, front = Math.cos(a * Math.PI / 180);
+    const sc = r.i >= 0 && Math.abs(a) < 20 ? 1.18 : 1;
+    r.el.style.transform = `rotateY(${r.ang}deg) translateZ(${R}px) scale(${sc})`;
+    r.el.style.opacity = st.style.opacity > 0 ? (.35 + .65 * clamp((front + .2) / 1.2)) : 0;
+    r.el.style.filter = `brightness(${.55 + .5 * clamp(front)})`;
+    if (+st.style.opacity > 0) setSeq(r.el.querySelector('img'), 'c' + r.c, Math.min(480, Math.floor((t - T_CAR + 1) * FPS) + 1), loads); });
+  // подписи болезней
+  D.forEach((x, i) => { const a = T_CAR + i * STEP + .55, b = T_CAR + (i + 1) * STEP + .1;
+    const p = (t - a) / .4, out = clamp((b - t) / .25), e = x.el; e.style.opacity = clamp(p * 1.6) * out;
+    e.style.transform = `translateY(${(1 - ease(p)) * 30}px)`; e.style.filter = p < 1 ? `blur(${(1-clamp(p))*12}px)` : 'none';
+    const pl = e.querySelector('.p'), q = (t - a - .45) / .22; pl.style.opacity = clamp(q * 2); pl.style.transform = `rotate(-2deg) scale(${.6 + .4*back(q)})`; });
+  // 4) финал: «Проверьте себя вовремя» + уведомление Eltour, затем заставка
+  chrome($('#c3'), t, T_END_CAR + .1, 23.6, T_END_CAR + .5);
+  notif($('#n2'), t, T_END_CAR + .9, 23.6);
+  const en = clamp((t - 23.6) / .5); $('#end').style.opacity = en;
+  $('#end').style.transform = `scale(${1.06 - .06 * ease((t - 23.6) / .6)})`;
+  await Promise.all(loads);
+};
+window.MARKS = { pops: [0.9, ...D.map((_, i) => T_CAR + i * STEP + 1.0), T_END_CAR + .9, 23.6], whoosh: [3.2, ...D.map((_, i) => T_CAR + i * STEP), T_END_CAR + .1] };
+document.fonts.ready.then(() => {   // вписать крупные строки в 940 px
+  document.querySelectorAll('.hd .n, .chrome .c').forEach(e => { const w = e.scrollWidth, fs = parseFloat(getComputedStyle(e).fontSize);
+    if (w > 940) e.style.fontSize = (fs * 940 / w) + 'px'; });
+  render(0).then(() => document.body.dataset.ready = 1); });
+</script>
+</body></html>
