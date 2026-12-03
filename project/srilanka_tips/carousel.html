@@ -7,27 +7,27 @@
   @font-face{font-family:IT;src:url(__NPM__/fontsource-inter-tight-5.1.0/package/files/inter-tight-latin-800-normal.woff2);font-weight:800}
   @font-face{font-family:IT;src:url(__NPM__/fontsource-inter-tight-5.1.0/package/files/inter-tight-cyrillic-600-normal.woff2);font-weight:600}
   @font-face{font-family:IT;src:url(__NPM__/fontsource-inter-tight-5.1.0/package/files/inter-tight-latin-600-normal.woff2);font-weight:600}
-  :root{--blue:#1A6DFF;--ink:#16171B;--muted:#5D6270}
+  :root{--blue:#16171B;--y:#FFC21A;--yd:#E8A800;--ink:#16171B;--muted:#5D6270}
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{width:1080px;height:1350px;overflow:hidden}
   body{font-family:IT;color:var(--ink)}
   .slide{position:absolute;inset:0;display:none;overflow:hidden;
     background:radial-gradient(ellipse 85% 60% at 50% 42%,#ffffff 0%,#f1f2f4 52%,#d9dbdf 100%)}
-  .blob{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(26,109,255,.11),rgba(26,109,255,0) 70%)}
+  .blob{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,194,26,.16),rgba(255,194,26,0) 70%)}
   .ph{position:absolute;border-radius:34px;overflow:hidden;box-shadow:0 24px 54px rgba(20,30,60,.28),0 5px 14px rgba(20,30,60,.15)}
   .ph img{width:100%;height:100%;object-fit:cover;display:block}
   .cnt{position:absolute;top:56px;right:64px;font-weight:800;font-size:30px;color:var(--muted);letter-spacing:-.02em}
   .brand{position:absolute;top:56px;left:64px;font-family:Osw;font-weight:700;font-size:34px;letter-spacing:.06em;color:var(--ink)}
-  .brand b{color:var(--blue)}
+  .brand b{color:var(--yd)}
   .tip{position:absolute;width:560px}
-  .tip .num{font-family:Osw;font-weight:700;font-size:150px;line-height:.8;color:var(--blue);letter-spacing:-.03em}
+  .tip .num{font-family:Osw;font-weight:700;font-size:150px;line-height:.8;color:var(--yd);text-shadow:0 2px 0 rgba(0,0,0,.06);letter-spacing:-.03em}
   .tip .k{display:inline-block;margin-top:14px;font-weight:800;font-size:28px;letter-spacing:-.02em;color:#fff;background:var(--ink);padding:3px 14px 7px;border-radius:10px}
   .tip .h{font-family:Osw;font-weight:700;font-size:66px;line-height:1;text-transform:uppercase;letter-spacing:-.01em;margin-top:14px}
   .tip .t{font-weight:600;font-size:33px;line-height:1.28;letter-spacing:-.02em;color:#2b2e36;margin-top:16px}
-  .tip .t b{font-weight:800;color:var(--blue)}
-  .pill{display:inline-block;background:var(--blue);color:#fff;font-weight:800;font-size:40px;letter-spacing:-.03em;padding:4px 22px 10px;border-radius:12px;
-    transform:rotate(-3deg);box-shadow:0 10px 28px rgba(26,109,255,.35)}
-  .swipe{position:absolute;bottom:56px;right:64px;font-weight:800;font-size:30px;color:var(--blue)}
+  .tip .t b{font-weight:800;color:var(--ink);background:linear-gradient(180deg,transparent 52%,rgba(255,194,26,.85) 52%);padding:0 2px}
+  .pill{display:inline-block;background:var(--y);color:var(--ink);font-weight:800;font-size:40px;letter-spacing:-.03em;padding:4px 22px 10px;border-radius:12px;
+    transform:rotate(-3deg);box-shadow:0 10px 28px rgba(232,168,0,.35)}
+  .swipe{position:absolute;bottom:56px;right:64px;font-weight:800;font-size:30px;color:var(--ink);background:var(--y);padding:2px 14px 6px;border-radius:10px}
 </style></head>
 <body>
 
@@ -37,7 +37,7 @@
   <div class="brand">EL<b>TOUR</b></div><div class="cnt">1/7</div>
   <div style="position:absolute;top:150px;left:0;right:0;text-align:center">
     <div style="font-weight:800;font-size:44px;letter-spacing:-.035em;color:var(--muted)">10 советов перед поездкой</div>
-    <div style="font-family:Osw;font-weight:700;font-size:180px;line-height:.95;text-transform:uppercase;letter-spacing:-.02em;margin-top:4px">Шри-<span style="color:var(--blue)">Ланка</span></div>
+    <div style="font-family:Osw;font-weight:700;font-size:180px;line-height:.95;text-transform:uppercase;letter-spacing:-.02em;margin-top:4px">Шри-<span style="background:var(--y);padding:0 14px;border-radius:14px;display:inline-block;transform:rotate(-2deg)">Ланка</span></div>
     <div class="pill" style="margin-top:14px">сохрани, чтобы не потерять</div>
   </div>
   <div class="ph" style="left:60px;top:640px;width:330px;height:500px;transform:rotate(-8deg)"><img src="img/11193.jpg"></div>
@@ -124,7 +124,7 @@
   <div class="ph" style="right:90px;top:170px;width:400px;height:540px;transform:rotate(6deg)"><img src="img/10999.jpg"></div>
   <div style="position:absolute;top:790px;left:0;right:0;text-align:center">
     <div style="font-weight:800;font-size:44px;letter-spacing:-.035em;color:var(--muted)">хотите на Шри-Ланку?</div>
-    <div style="font-family:Osw;font-weight:700;font-size:140px;line-height:.96;text-transform:uppercase;letter-spacing:-.02em;margin-top:6px">Подберём <span style="color:var(--blue)">тур</span></div>
+    <div style="font-family:Osw;font-weight:700;font-size:140px;line-height:.96;text-transform:uppercase;letter-spacing:-.02em;margin-top:6px">Подберём <span style="background:var(--y);padding:0 14px;border-radius:14px;display:inline-block;transform:rotate(-2deg)">тур</span></div>
     <div style="font-weight:800;font-size:34px;letter-spacing:-.03em;color:#2b2e36;margin-top:14px">перелёт · отель · трансферы · экскурсии</div>
     <div class="pill" style="margin-top:28px;font-size:46px">пишите нам в Direct ✈</div>
   </div>
