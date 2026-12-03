@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<style>
+  @font-face{font-family:Osw;src:url(__NPM__/fontsource-oswald-5.1.0/package/files/oswald-cyrillic-700-normal.woff2);font-weight:700}
+  @font-face{font-family:Osw;src:url(__NPM__/fontsource-oswald-5.1.0/package/files/oswald-latin-700-normal.woff2);font-weight:700}
+  @font-face{font-family:IT;src:url(__NPM__/fontsource-inter-tight-5.1.0/package/files/inter-tight-cyrillic-800-normal.woff2);font-weight:800}
+  @font-face{font-family:IT;src:url(__NPM__/fontsource-inter-tight-5.1.0/package/files/inter-tight-latin-800-normal.woff2);font-weight:800}
+  :root{--y:#FFC21A;--ink:#16171B}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:transparent;color:#fff}
+  #grad{position:absolute;left:0;right:0;bottom:0;height:900px;background:linear-gradient(0deg,rgba(0,0,0,.5),rgba(0,0,0,.2) 55%,rgba(0,0,0,0))}
+  .blk{position:absolute;left:80px;right:80px;top:230px;text-align:center;display:none}
+  .ln{display:table;margin:0 auto;white-space:nowrap;text-shadow:0 4px 28px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.5)}
+  .s{font-family:IT;font-weight:800;font-size:58px;letter-spacing:-.035em}
+  .b{font-family:Osw;font-weight:700;font-size:150px;line-height:1;text-transform:uppercase;letter-spacing:-.02em}
+  .y{color:var(--y)}
+  .hero0{font-family:Osw;font-weight:700;font-size:250px;line-height:.9;text-transform:uppercase;letter-spacing:-.02em}
+  .sub{font-family:IT;font-weight:800;font-size:60px;letter-spacing:-.04em;margin-top:-6px}
+  .plate{font-family:IT;font-weight:800;font-size:72px;letter-spacing:-.035em;color:var(--ink);background:var(--y);padding:6px 30px 14px;border-radius:18px;
+    margin-top:18px;text-shadow:none;box-shadow:0 12px 34px rgba(0,0,0,.3)}
+</style></head>
+<body>
+<div id="grad"></div>
+<div id="root"></div>
+<script>
+// блоки: [строки [время, класс, текст]], блок живёт до начала следующего (или до end)
+const O2 = 7.94, O3 = 7.94 + 22.243, DUR = __DUR__;
+const B = [
+  [[0.04, 's', 'сегодня я'], [0.52, 'b', 'бросила мужа'], [1.6, 'b', '<span class="y">и детей</span>'], [2.0, 'plate', 'и улетела в Таиланд 🌴']],
+  [[5.16, 's', 'почему женщины ставят себя'], [6.76, 'b', 'на <span class="y">последнее</span> место?']],
+  [[O2 + 0.04, 's', 'сначала'], [O2 + 0.52, 'b', 'муж · дети'], [O2 + 1.6, 'b', 'дом · <span class="y">работа</span>']],
+  [[O2 + 3.12, 's', 'а на себя'], [O2 + 5.56, 'b', 'нет <span class="y">сил</span>'], [O2 + 6.88, 's', 'ни времени']],
+  [[O2 + 8.12, 's', 'сегодня я решила:'], [O2 + 9.56, 'b', 'с меня <span class="y">хватит</span>']],
+  [[O2 + 11.88, 's', 'по крайней мере,'], [O2 + 12.76, 'b', 'я так <span class="y">думала</span>']],
+  [[O2 + 14.32, 's', 'мой Таиланд'], [O2 + 15.44, 'b', '<span class="y">совсем рядом</span>']],
+  [[O2 + 16.12, 's', 'несколько часов'], [O2 + 17.36, 'b', '<span class="y">релакса</span>']],
+  [[O2 + 18.04, 'b', 'массаж'], [O2 + 18.6, 's', 'и забота о себе']],
+  [[O2 + 19.76, 's', 'вернулась домой'], [O2 + 20.76, 'b', '<span class="y">другим</span> человеком']],
+  [[O3 + 0.16, 's', 'я отправилась в'], [O3 + 1.04, 'b', 'IRIS <span class="y">spa</span>']],
+  [[O3 + 3.24, 's', 'настоящий'], [O3 + 4.32, 'b', '<span class="y">тайский</span> массаж']],
+  [[O3 + 5.32, 's', 'поплавала одна'], [O3 + 6.32, 'b', 'в <span class="y">бассейне</span>']],
+  [[O3 + 7.92, 's', 'просто выпала'], [O3 + 8.84, 'b', 'из <span class="y">реальности</span>']],
+  [[O3 + 9.64, 's', 'вернулась'], [O3 + 10.56, 'b', '<span class="y">обновлённой</span>']],
+  [[O3 + 12.2, 's', 'девочки, каждой из нас нужен'], [O3 + 14.36, 'b', 'свой маленький'], [O3 + 15.08, 'b', '<span class="y">Таиланд</span> 🌴']],
+];
+const clamp = (x,a=0,b=1) => Math.max(a, Math.min(b, x)), ease = x => 1 - Math.pow(1 - clamp(x), 3);
+const back = x => { x = clamp(x); const c = 1.5; return 1 + (c+1)*Math.pow(x-1,3) + c*Math.pow(x-1,2); };
+const root = document.getElementById('root');
+const blocks = B.map((L, k) => { const d = document.createElement('div'); d.className = 'blk';
+  L.forEach(([t, c, h]) => { const e = document.createElement('div'); e.className = 'ln ' + c; e.innerHTML = h; e.dataset.t = t; d.appendChild(e); });
+  if (k === 0) { d.style.top = '250px'; }
+  root.appendChild(d); return { d, a: L[0][0], b: B[k + 1] ? B[k + 1][0][0] - .03 : DUR, fit: 0, top: k === 0 }; });
+window.render = t => {
+  let any = 0;
+  blocks.forEach(bl => { const on = t >= bl.a - .02 && t < bl.b; bl.d.style.display = on ? 'block' : 'none'; if (!on) return;
+    if (!bl.fit) { bl.d.querySelectorAll('.ln').forEach(e => { const w = e.scrollWidth, fs = parseFloat(getComputedStyle(e).fontSize); const mx = bl.d.clientWidth; if (w > mx) e.style.fontSize = (fs * mx / w) + 'px'; });
+      if (!bl.top) bl.d.style.top = (1640 - bl.d.offsetHeight) + 'px';   // текст внизу, над интерфейсом Reels
+      bl.fit = 1; }
+    const out = clamp((bl.b - t) / .12); any = 1;
+    bl.d.querySelectorAll('.ln').forEach(e => { const t0 = +e.dataset.t;
+      if (e.classList.contains('plate')) { const p = (t - t0) / .24; e.style.opacity = clamp(p * 2) * out; e.style.transform = `rotate(-2deg) scale(${.6 + .4 * back(p)})`; return; }
+      const p = (t - t0) / .32, big = e.classList.contains('hero') ? 1.45 : 1.25;
+      e.style.opacity = clamp(p * 1.6) * out; e.style.transform = `scale(${big - (big - 1) * ease(p)})`; e.style.filter = p < 1 ? `blur(${(1 - clamp(p)) * 18}px)` : 'none'; });
+  });
+  document.getElementById('grad').style.opacity = any && t > 4.9 ? 1 : 0;
+};
+window.POPS = B.flatMap(L => L.filter(l => l[1] === 'plate' || l[1] === 'hero').map(l => l[0]));
+document.fonts.ready.then(() => { render(0); document.body.dataset.ready = 1; });
+</script>
+</body></html>
