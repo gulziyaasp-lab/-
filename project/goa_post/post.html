@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<style>
+  @font-face{font-family:Osw;src:url(__NPM__/fontsource-oswald-5.1.0/package/files/oswald-cyrillic-700-normal.woff2);font-weight:700}
+  @font-face{font-family:Osw;src:url(__NPM__/fontsource-oswald-5.1.0/package/files/oswald-latin-700-normal.woff2);font-weight:700}
+  @font-face{font-family:IT;src:url(__NPM__/fontsource-inter-tight-5.1.0/package/files/inter-tight-cyrillic-800-normal.woff2);font-weight:800}
+  @font-face{font-family:IT;src:url(__NPM__/fontsource-inter-tight-5.1.0/package/files/inter-tight-latin-800-normal.woff2);font-weight:800}
+  :root{--y:#FFC21A;--ink:#16171B}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1350px;overflow:hidden}
+  body{position:relative;background:#000;color:#fff}
+  .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+  .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,25,40,.55) 0%,rgba(10,25,40,.25) 38%,rgba(0,0,0,0) 55%,rgba(0,0,0,0) 72%,rgba(0,0,0,.45) 100%)}
+  .t{position:absolute;left:70px;top:90px;width:640px}
+  .ln{display:table;white-space:nowrap;text-shadow:0 4px 28px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.4)}
+  .s{font-family:IT;font-weight:800;font-size:64px;letter-spacing:-.035em}
+  .b{font-family:Osw;font-weight:700;font-size:300px;line-height:.86;text-transform:uppercase;letter-spacing:-.02em;margin-top:6px}
+  .plate{font-family:IT;font-weight:800;font-size:56px;letter-spacing:-.035em;color:var(--ink);background:var(--y);padding:6px 26px 13px;border-radius:16px;
+    transform:rotate(-2deg);transform-origin:0 50%;text-shadow:none;box-shadow:0 12px 30px rgba(0,0,0,.3);margin-top:22px}
+  .bot{position:absolute;left:70px;bottom:80px}
+  .bot .s{font-size:58px}
+  .bot .ln2{font-family:IT;font-weight:800;font-size:38px;letter-spacing:-.03em;margin-top:8px;text-shadow:0 3px 14px rgba(0,0,0,.6)}
+</style></head>
+<body>
+<img class="bg" src="goa.jpg">
+<div class="shade"></div>
+<div class="t">
+  <div class="ln s">хотите в</div>
+  <div class="ln b">Гоа?</div>
+  <div class="ln plate">за 300.000 тг на человека</div>
+</div>
+<div class="bot">
+  <div class="ln s">мы нашли <span style="color:var(--y)">отличный отель</span> →</div>
+  <div class="ln ln2">пишите нам в Direct</div>
+</div>
+<script>document.fonts.ready.then(() => document.body.dataset.ready = 1);</script>
+</body></html>
