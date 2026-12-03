@@ -8,7 +8,7 @@
   :root{--y:#FFC21A;--ink:#16171B}
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{width:1080px;height:1920px;overflow:hidden;background:transparent;color:#fff}
-  #grad{position:absolute;left:0;right:0;top:0;height:900px;background:linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,.18) 55%,rgba(0,0,0,0))}
+  #grad{position:absolute;left:0;right:0;bottom:0;height:900px;background:linear-gradient(0deg,rgba(0,0,0,.5),rgba(0,0,0,.2) 55%,rgba(0,0,0,0))}
   .blk{position:absolute;left:80px;right:80px;top:230px;text-align:center;display:none}
   .ln{display:table;margin:0 auto;white-space:nowrap;text-shadow:0 4px 28px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.5)}
   .s{font-family:IT;font-weight:800;font-size:58px;letter-spacing:-.035em}
@@ -50,18 +50,20 @@ const root = document.getElementById('root');
 const blocks = B.map((L, k) => { const d = document.createElement('div'); d.className = 'blk';
   L.forEach(([t, c, h]) => { const e = document.createElement('div'); e.className = 'ln ' + c; e.innerHTML = h; e.dataset.t = t; d.appendChild(e); });
   if (k === 0) { d.style.left = '470px'; d.style.right = '30px'; d.style.top = '360px'; }
-  root.appendChild(d); return { d, a: L[0][0], b: B[k + 1] ? B[k + 1][0][0] - .03 : DUR, fit: 0 }; });
+  root.appendChild(d); return { d, a: L[0][0], b: B[k + 1] ? B[k + 1][0][0] - .03 : DUR, fit: 0, top: k === 0 }; });
 window.render = t => {
   let any = 0;
   blocks.forEach(bl => { const on = t >= bl.a - .02 && t < bl.b; bl.d.style.display = on ? 'block' : 'none'; if (!on) return;
-    if (!bl.fit) { bl.d.querySelectorAll('.ln').forEach(e => { const w = e.scrollWidth, fs = parseFloat(getComputedStyle(e).fontSize); const mx = bl.d.clientWidth; if (w > mx) e.style.fontSize = (fs * mx / w) + 'px'; }); bl.fit = 1; }
+    if (!bl.fit) { bl.d.querySelectorAll('.ln').forEach(e => { const w = e.scrollWidth, fs = parseFloat(getComputedStyle(e).fontSize); const mx = bl.d.clientWidth; if (w > mx) e.style.fontSize = (fs * mx / w) + 'px'; });
+      if (!bl.top) bl.d.style.top = (1640 - bl.d.offsetHeight) + 'px';   // текст внизу, над интерфейсом Reels
+      bl.fit = 1; }
     const out = clamp((bl.b - t) / .12); any = 1;
     bl.d.querySelectorAll('.ln').forEach(e => { const t0 = +e.dataset.t;
       if (e.classList.contains('plate')) { const p = (t - t0) / .24; e.style.opacity = clamp(p * 2) * out; e.style.transform = `rotate(-2deg) scale(${.6 + .4 * back(p)})`; return; }
       const p = (t - t0) / .32, big = e.classList.contains('hero') ? 1.45 : 1.25;
       e.style.opacity = clamp(p * 1.6) * out; e.style.transform = `scale(${big - (big - 1) * ease(p)})`; e.style.filter = p < 1 ? `blur(${(1 - clamp(p)) * 18}px)` : 'none'; });
   });
-  document.getElementById('grad').style.opacity = any ? 1 : 0;
+  document.getElementById('grad').style.opacity = any && t > 7 ? 1 : 0;
 };
 window.POPS = B.flatMap(L => L.filter(l => l[1] === 'plate' || l[1] === 'hero').map(l => l[0]));
 document.fonts.ready.then(() => { render(0); document.body.dataset.ready = 1; });
