@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<style>
+  @font-face{font-family:Osw;src:url(__NPM__/fontsource-oswald-5.1.0/package/files/oswald-cyrillic-700-normal.woff2);font-weight:700}
+  @font-face{font-family:Osw;src:url(__NPM__/fontsource-oswald-5.1.0/package/files/oswald-latin-700-normal.woff2);font-weight:700}
+  @font-face{font-family:IT;src:url(__NPM__/fontsource-inter-tight-5.1.0/package/files/inter-tight-cyrillic-800-normal.woff2);font-weight:800}
+  @font-face{font-family:IT;src:url(__NPM__/fontsource-inter-tight-5.1.0/package/files/inter-tight-latin-800-normal.woff2);font-weight:800}
+  @font-face{font-family:IT;src:url(__NPM__/fontsource-inter-tight-5.1.0/package/files/inter-tight-cyrillic-600-normal.woff2);font-weight:600}
+  @font-face{font-family:IT;src:url(__NPM__/fontsource-inter-tight-5.1.0/package/files/inter-tight-latin-600-normal.woff2);font-weight:600}
+  :root{--blue:#1A6DFF;--ink:#16171B;--muted:#5D6270}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1350px;overflow:hidden}
+  body{font-family:IT;color:var(--ink)}
+  .slide{position:absolute;inset:0;display:none;overflow:hidden;
+    background:radial-gradient(ellipse 85% 60% at 50% 42%,#ffffff 0%,#f1f2f4 52%,#d9dbdf 100%)}
+  .blob{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(26,109,255,.11),rgba(26,109,255,0) 70%)}
+  .ph{position:absolute;border-radius:34px;overflow:hidden;box-shadow:0 24px 54px rgba(20,30,60,.28),0 5px 14px rgba(20,30,60,.15)}
+  .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .cnt{position:absolute;top:56px;right:64px;font-weight:800;font-size:30px;color:var(--muted);letter-spacing:-.02em}
+  .brand{position:absolute;top:56px;left:64px;font-family:Osw;font-weight:700;font-size:34px;letter-spacing:.06em;color:var(--ink)}
+  .brand b{color:var(--blue)}
+  .tip{position:absolute;width:560px}
+  .tip .num{font-family:Osw;font-weight:700;font-size:150px;line-height:.8;color:var(--blue);letter-spacing:-.03em}
+  .tip .k{display:inline-block;margin-top:14px;font-weight:800;font-size:28px;letter-spacing:-.02em;color:#fff;background:var(--ink);padding:3px 14px 7px;border-radius:10px}
+  .tip .h{font-family:Osw;font-weight:700;font-size:66px;line-height:1;text-transform:uppercase;letter-spacing:-.01em;margin-top:14px}
+  .tip .t{font-weight:600;font-size:33px;line-height:1.28;letter-spacing:-.02em;color:#2b2e36;margin-top:16px}
+  .tip .t b{font-weight:800;color:var(--blue)}
+  .pill{display:inline-block;background:var(--blue);color:#fff;font-weight:800;font-size:40px;letter-spacing:-.03em;padding:4px 22px 10px;border-radius:12px;
+    transform:rotate(-3deg);box-shadow:0 10px 28px rgba(26,109,255,.35)}
+  .swipe{position:absolute;bottom:56px;right:64px;font-weight:800;font-size:30px;color:var(--blue)}
+</style></head>
+<body>
+
+<!-- 1. обложка -->
+<div class="slide" id="s1">
+  <div class="blob" style="width:900px;height:900px;left:-380px;top:-280px"></div>
+  <div class="brand">EL<b>TOUR</b></div><div class="cnt">1/7</div>
+  <div style="position:absolute;top:150px;left:0;right:0;text-align:center">
+    <div style="font-weight:800;font-size:44px;letter-spacing:-.035em;color:var(--muted)">10 советов перед поездкой</div>
+    <div style="font-family:Osw;font-weight:700;font-size:180px;line-height:.95;text-transform:uppercase;letter-spacing:-.02em;margin-top:4px">Шри-<span style="color:var(--blue)">Ланка</span></div>
+    <div class="pill" style="margin-top:14px">сохрани, чтобы не потерять</div>
+  </div>
+  <div class="ph" style="left:60px;top:640px;width:330px;height:500px;transform:rotate(-8deg)"><img src="img/11193.jpg"></div>
+  <div class="ph" style="right:60px;top:640px;width:330px;height:500px;transform:rotate(8deg)"><img src="img/11427.jpg"></div>
+  <div class="ph" style="left:355px;top:600px;width:370px;height:560px;z-index:1"><img src="img/11059.jpg" style="object-position:40% 50%"></div>
+  <div class="swipe">листай →</div>
+</div>
+
+<!-- 2. советы 1–2 -->
+<div class="slide" id="s2">
+  <div class="blob" style="width:900px;height:900px;right:-420px;top:-300px"></div>
+  <div class="brand">EL<b>TOUR</b></div><div class="cnt">2/7</div>
+  <div class="ph" style="right:70px;top:140px;width:390px;height:500px;transform:rotate(5deg)"><img src="img/11376.jpg"></div>
+  <div class="tip" style="left:72px;top:150px;width:520px"><div class="num">01</div><div class="k">сезон</div>
+    <div class="h">Выбирайте побережье по месяцу</div>
+    <div class="t">С <b>ноября по апрель</b> — юг и запад (Бентота, Мирисса). С <b>мая по сентябрь</b> — восток (Тринкомали).</div></div>
+  <div class="ph" style="left:70px;top:770px;width:390px;height:480px;transform:rotate(-5deg)"><img src="img/1711.jpg"></div>
+  <div class="tip" style="right:72px;top:770px;width:500px"><div class="num">02</div><div class="k">виза</div>
+    <div class="h">Оформите ETA заранее</div>
+    <div class="t">Электронное разрешение на въезд делается онлайн. <b>Сохраните подтверждение</b> в телефоне и распечатайте копию.</div></div>
+</div>
+
+<!-- 3. советы 3–4 -->
+<div class="slide" id="s3">
+  <div class="blob" style="width:900px;height:900px;left:-400px;top:500px"></div>
+  <div class="brand">EL<b>TOUR</b></div><div class="cnt">3/7</div>
+  <div class="ph" style="left:70px;top:140px;width:390px;height:500px;transform:rotate(-5deg)"><img src="img/23168.jpg"></div>
+  <div class="tip" style="right:72px;top:150px;width:500px"><div class="num">03</div><div class="k">деньги</div>
+    <div class="h">Меняйте доллары на рупии</div>
+    <div class="t">Берите <b>чистые новые купюры</b>. Наличные нужны на рынках, в тук-туках и маленьких кафе.</div></div>
+  <div class="ph" style="right:70px;top:770px;width:390px;height:480px;transform:rotate(5deg)"><img src="img/4915.jpg"></div>
+  <div class="tip" style="left:72px;top:770px;width:520px"><div class="num">04</div><div class="k">транспорт</div>
+    <div class="h">Тук-тук — через приложение</div>
+    <div class="t">Так цена известна сразу. На улице <b>договаривайтесь о цене до поездки</b>.</div></div>
+</div>
+
+<!-- 4. советы 5–6 -->
+<div class="slide" id="s4">
+  <div class="blob" style="width:900px;height:900px;right:-400px;top:-260px"></div>
+  <div class="brand">EL<b>TOUR</b></div><div class="cnt">4/7</div>
+  <div class="ph" style="right:70px;top:140px;width:390px;height:500px;transform:rotate(5deg)"><img src="img/11188.jpg"></div>
+  <div class="tip" style="left:72px;top:150px;width:520px"><div class="num">05</div><div class="k">храмы</div>
+    <div class="h">Закрытые плечи и колени</div>
+    <div class="t">Обувь снимают у входа. <b>Не фотографируйтесь спиной к Будде</b> — это считается неуважением.</div></div>
+  <div class="ph" style="left:70px;top:770px;width:390px;height:480px;transform:rotate(-5deg)"><img src="img/11193.jpg"></div>
+  <div class="tip" style="right:72px;top:770px;width:500px"><div class="num">06</div><div class="k">маршрут</div>
+    <div class="h">Поезд Канди — Элла</div>
+    <div class="t">Одна из самых красивых дорог мира: чайные холмы и водопады. <b>Билеты берите заранее</b>.</div></div>
+</div>
+
+<!-- 5. советы 7–8 -->
+<div class="slide" id="s5">
+  <div class="blob" style="width:900px;height:900px;left:-400px;top:-260px"></div>
+  <div class="brand">EL<b>TOUR</b></div><div class="cnt">5/7</div>
+  <div class="ph" style="left:70px;top:140px;width:390px;height:500px;transform:rotate(-5deg)"><img src="img/1070.jpg"></div>
+  <div class="tip" style="right:72px;top:150px;width:500px"><div class="num">07</div><div class="k">океан</div>
+    <div class="h">Уважайте течения</div>
+    <div class="t">Купайтесь там, где купаются местные, и <b>не заплывайте далеко</b> при высокой волне.</div></div>
+  <div class="ph" style="right:70px;top:770px;width:390px;height:480px;transform:rotate(5deg)"><img src="img/10999.jpg"></div>
+  <div class="tip" style="left:72px;top:770px;width:520px"><div class="num">08</div><div class="k">сафари</div>
+    <div class="h">Слоны — рано утром</div>
+    <div class="t">В парках Яла и Удавалаве лучше ехать <b>на рассвете</b>: животные активнее, а жара ещё не пришла.</div></div>
+</div>
+
+<!-- 6. советы 9–10 -->
+<div class="slide" id="s6">
+  <div class="blob" style="width:900px;height:900px;right:-400px;top:500px"></div>
+  <div class="brand">EL<b>TOUR</b></div><div class="cnt">6/7</div>
+  <div class="ph" style="right:70px;top:140px;width:390px;height:500px;transform:rotate(5deg)"><img src="img/11277.jpg"></div>
+  <div class="tip" style="left:72px;top:150px;width:520px"><div class="num">09</div><div class="k">еда</div>
+    <div class="h">Просите «not spicy»</div>
+    <div class="t">Карри здесь очень острое. Пейте <b>только бутилированную воду</b> и берите с собой аптечку для ЖКТ.</div></div>
+  <div class="ph" style="left:70px;top:770px;width:390px;height:480px;transform:rotate(-5deg)"><img src="img/11208.jpg"></div>
+  <div class="tip" style="right:72px;top:770px;width:500px"><div class="num">10</div><div class="k">с собой</div>
+    <div class="h">Адаптер, SPF и репеллент</div>
+    <div class="t">Розетки <b>британского типа G</b>. Солнце жжёт даже в облачность, а вечером выходят комары.</div></div>
+</div>
+
+<!-- 7. призыв -->
+<div class="slide" id="s7">
+  <div class="blob" style="width:1000px;height:1000px;left:-300px;top:-300px"></div>
+  <div class="brand">EL<b>TOUR</b></div><div class="cnt">7/7</div>
+  <div class="ph" style="left:90px;top:170px;width:400px;height:540px;transform:rotate(-6deg)"><img src="img/11222.jpg"></div>
+  <div class="ph" style="right:90px;top:170px;width:400px;height:540px;transform:rotate(6deg)"><img src="img/10999.jpg"></div>
+  <div style="position:absolute;top:790px;left:0;right:0;text-align:center">
+    <div style="font-weight:800;font-size:44px;letter-spacing:-.035em;color:var(--muted)">хотите на Шри-Ланку?</div>
+    <div style="font-family:Osw;font-weight:700;font-size:140px;line-height:.96;text-transform:uppercase;letter-spacing:-.02em;margin-top:6px">Подберём <span style="color:var(--blue)">тур</span></div>
+    <div style="font-weight:800;font-size:34px;letter-spacing:-.03em;color:#2b2e36;margin-top:14px">перелёт · отель · трансферы · экскурсии</div>
+    <div class="pill" style="margin-top:28px;font-size:46px">пишите нам в Direct ✈</div>
+  </div>
+</div>
+
+<script>
+  window.show = n => { document.querySelectorAll('.slide').forEach((s, i) => s.style.display = i + 1 === n ? 'block' : 'none');
+    // вписать заголовки советов в их колонку
+    document.querySelectorAll('#s' + n + ' .tip .h').forEach(h => { h.style.fontSize = ''; let fs = 66; while (h.scrollHeight > 150 && fs > 44) { fs -= 2; h.style.fontSize = fs + 'px'; } }); };
+  document.fonts.ready.then(() => document.body.dataset.ready = 1);
+</script>
+</body></html>
