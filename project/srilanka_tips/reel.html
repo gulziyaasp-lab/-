@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<style>
+  @font-face{font-family:Osw;src:url(__NPM__/fontsource-oswald-5.1.0/package/files/oswald-cyrillic-700-normal.woff2);font-weight:700}
+  @font-face{font-family:Osw;src:url(__NPM__/fontsource-oswald-5.1.0/package/files/oswald-latin-700-normal.woff2);font-weight:700}
+  @font-face{font-family:IT;src:url(__NPM__/fontsource-inter-tight-5.1.0/package/files/inter-tight-cyrillic-800-normal.woff2);font-weight:800}
+  @font-face{font-family:IT;src:url(__NPM__/fontsource-inter-tight-5.1.0/package/files/inter-tight-latin-800-normal.woff2);font-weight:800}
+  :root{--y:#FFC21A}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#fff}
+  #bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+  #shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.12) 34%,rgba(0,0,0,0) 50%,rgba(0,0,0,.15) 70%,rgba(0,0,0,.55) 100%)}
+  #flash{position:absolute;inset:0;background:#fff;opacity:0}
+  .sc{position:absolute;left:90px;right:90px;top:250px;text-align:center;display:none}
+  .ln{display:table;margin:0 auto;white-space:nowrap;text-shadow:0 4px 30px rgba(0,0,0,.6),0 2px 6px rgba(0,0,0,.5)}
+  .s{font-family:IT;font-weight:800;font-size:54px;letter-spacing:-.035em}
+  .b{font-family:Osw;font-weight:700;font-size:170px;line-height:.98;text-transform:uppercase;letter-spacing:-.02em}
+  .m{font-family:Osw;font-weight:700;font-size:112px;line-height:1;text-transform:uppercase;letter-spacing:-.01em}
+  .num{font-family:Osw;font-weight:700;font-size:230px;line-height:.85;color:var(--y);letter-spacing:-.03em}
+  .y{color:var(--y)}
+  .t{font-family:IT;font-weight:800;font-size:46px;line-height:1.2;letter-spacing:-.03em;margin-top:22px;white-space:normal;max-width:900px}
+</style></head>
+<body>
+<img id="bg"><div id="shade"></div>
+<div id="texts"></div>
+<div id="flash"></div>
+<script>
+const FR = '__FRAMES__', FPS = 30;
+// [клип, длительность, строки: [класс, текст, задержка]]
+const SC = [
+  ['11059', 2.6, [['s', 'перед поездкой на', .15], ['b', 'Шри-<span class="y">Ланку</span>', .35], ['s', '10 советов, которые сэкономят нервы', .9]]],
+  ['11376', 2.2, [['num', '01', .05], ['m', 'Побережье — <span class="y">по сезону</span>', .25], ['t', 'ноябрь–апрель: юг и запад<br>май–сентябрь: восток', .6]]],
+  ['27691', 2.2, [['num', '02', .05], ['m', 'ETA <span class="y">заранее</span>', .25], ['t', 'разрешение на въезд — онлайн,<br>копию держите в телефоне', .6]]],
+  ['23168', 2.2, [['num', '03', .05], ['m', 'Доллары → <span class="y">рупии</span>', .25], ['t', 'только чистые новые купюры', .6]]],
+  ['4915',  2.2, [['num', '04', .05], ['m', 'Тук-тук — <span class="y">через приложение</span>', .25], ['t', 'или договаривайтесь о цене заранее', .6]]],
+  ['11188', 2.2, [['num', '05', .05], ['m', 'В храм — <span class="y">закрыто</span>', .25], ['t', 'плечи и колени закрыты,<br>обувь снимаем у входа', .6]]],
+  ['11193', 2.2, [['num', '06', .05], ['m', 'Поезд <span class="y">Канди — Элла</span>', .25], ['t', 'самая красивая дорога острова', .6]]],
+  ['1070',  2.2, [['num', '07', .05], ['m', 'Океан <span class="y">с течениями</span>', .25], ['t', 'купайтесь там, где купаются местные', .6]]],
+  ['10999', 2.2, [['num', '08', .05], ['m', 'Сафари — <span class="y">на рассвете</span>', .25], ['t', 'Яла и Удавалаве: слоны активнее утром', .6]]],
+  ['11277', 2.2, [['num', '09', .05], ['m', '«Not <span class="y">spicy</span>»', .25], ['t', 'карри очень острое,<br>вода — только бутилированная', .6]]],
+  ['11208', 2.2, [['num', '10', .05], ['m', 'Адаптер <span class="y">типа G</span>', .25], ['t', '+ SPF и репеллент', .6]]],
+  ['11222', 3.6, [['s', 'хотите на Шри-Ланку?', .15], ['b', 'Подберём <span class="y">тур</span>', .35], ['s', 'пишите нам в Direct ✈', .95]]],
+];
+let acc = 0; SC.forEach(s => { s.a = acc; acc += s[1]; s.b = acc; }); window.DUR = acc;
+const clamp = (x,a=0,b=1) => Math.max(a, Math.min(b, x)), ease = x => 1 - Math.pow(1 - clamp(x), 3);
+const T = document.getElementById('texts');
+SC.forEach(s => { const d = document.createElement('div'); d.className = 'sc';
+  s[2].forEach(([c, txt, dl]) => { const e = document.createElement('div'); e.className = 'ln ' + c; e.innerHTML = txt; e.dataset.d = dl; d.appendChild(e); });
+  T.appendChild(d); s.el = d; });
+window.render = async t => {
+  let i = SC.findIndex(s => t >= s.a && t < s.b); if (i < 0) i = SC.length - 1;
+  const s = SC[i], lt = t - s.a, d = s[1];
+  SC.forEach((x, j) => x.el.style.display = j === i ? 'block' : 'none');
+  const img = document.getElementById('bg'), src = `${FR}/${s[0]}/${String(Math.min(110, Math.floor(lt * FPS) + 1)).padStart(4, '0')}.jpg`;
+  // толчок-наезд на входе + медленный дрейф
+  img.style.transform = `scale(${1.02 + .07 * Math.exp(-lt * 6) + .05 * lt / d})`;
+  // вспышка-склейка
+  document.getElementById('flash').style.opacity = i > 0 ? clamp(1 - lt / .14) * .6 : 0;
+  const last = i === SC.length - 1;
+  s.el.querySelectorAll('.ln').forEach(e => { const p = (lt - +e.dataset.d) / .32, out = last ? 1 : clamp((d - lt) / .14);
+    e.style.opacity = clamp(p * 1.6) * out; e.style.filter = p < 1 ? `blur(${(1 - clamp(p)) * 18}px)` : 'none';
+    const big = e.classList.contains('num') ? 1.4 : 1.25; e.style.transform = `scale(${big - (big - 1) * ease(p)})`; });
+  if (!s.el.dataset.fit) { s.el.querySelectorAll('.ln').forEach(e => { const w = e.scrollWidth, fs = parseFloat(getComputedStyle(e).fontSize); if (w > 900) e.style.fontSize = (fs * 900 / w) + 'px'; }); s.el.dataset.fit = 1; }
+  if (img.dataset.src !== src) { img.dataset.src = src; img.src = src; await img.decode().catch(() => {}); }
+};
+window.MARKS = { pops: SC.map(s => s.a + .3), whoosh: SC.slice(1).map(s => s.a) };
+document.fonts.ready.then(() => render(0).then(() => document.body.dataset.ready = 1));
+</script>
+</body></html>
