@@ -2,7 +2,7 @@
 // Музыка Mixkit с начала, -15 LUFS, затухание в конце; «попы» на плашках, мягкий «вжух» на сменах сцен.
 const { chromium } = require('playwright');
 const fs = require('fs'), os = require('os'), path = require('path'), { execFileSync } = require('child_process');
-const [NPM, FR, MUSIC, OUT] = process.argv.slice(2), dir = __dirname, FPS = 30, DUR = 11;
+const [NPM, FR, MUSIC, OUT] = process.argv.slice(2), dir = __dirname, FPS = 30, DUR = 12;
 const prev = process.argv[6] === '--preview' ? process.argv[7].split(',').map(Number) : null;
 const tmp = path.join(dir, '.tmp_reel.html');
 fs.writeFileSync(tmp, fs.readFileSync(path.join(dir, 'anim.html'), 'utf8').replaceAll('__NPM__', 'file://' + path.resolve(NPM)).replace('__FRAMES__', 'file://' + path.resolve(FR)));
