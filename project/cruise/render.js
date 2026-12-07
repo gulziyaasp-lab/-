@@ -20,11 +20,15 @@ const ff = (...a) => execFileSync('ffmpeg', ['-nostdin', '-y', '-v', 'error', ..
     for (let i = 0; i < N; i++) { await pg.evaluate(t => render(t), i / FPS);
       await pg.screenshot({ path: path.join(T, String(i).padStart(5, '0') + '.png'), omitBackground: true }); }
     const mus = path.join(T, 'm.wav'), mix = path.join(T, 'mix.wav');
+    if (MUSIC === 'none') {   // без музыки: только голос, без обработки
+      ff('-i', VOICE, '-af', 'aresample=48000,pan=stereo|c0=c0|c1=c0', '-c:a', 'pcm_s16le', mix);
+    } else {
     ff('-t', String(DUR + 1), '-i', MUSIC, '-af', 'aresample=48000,loudnorm=I=-15:TP=-1.5,aresample=48000', mus);
     ff('-i', VOICE, '-i', mus, '-filter_complex',
       `[0:a]aresample=48000,pan=stereo|c0=c0|c1=c0,asplit[v][sc];[1:a]atrim=0:${DUR},volume=-12dB,afade=t=out:st=${DUR - 1.8}:d=1.8[m];` +
       `[m][sc]sidechaincompress=threshold=0.03:ratio=4:attack=30:release=400[md];[v][md]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.9:level=disabled[a]`,
       '-map', '[a]', '-c:a', 'pcm_s16le', mix);
+    }
     ff('-i', BG, '-framerate', String(FPS), '-i', path.join(T, '%05d.png'), '-i', mix,
       '-filter_complex', '[0:v][1:v]overlay=format=auto,format=yuv420p[v]', '-map', '[v]', '-map', '2:a',
       '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-r', String(FPS), '-t', String(DUR), '-movflags', '+faststart', OUT);
