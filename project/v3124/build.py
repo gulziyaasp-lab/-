@@ -142,7 +142,7 @@ def group(t0, t1, rows, y_bottom=640):
         elif kind == "b": im = big(txt, 176, col or WHITE)
         elif kind == "bb": im = big(txt, 150, col or WHITE)
         elif kind == "bp":
-            t_ = text_img(txt.upper(), F("Black", 132), WHITE, squeeze=0.80, track=-3)
+            t_ = text_img(txt if txt == "Eltour" else txt.upper(), F("Black", 132), WHITE, squeeze=0.80, track=-3)
             if t_.width > 800: t_ = t_.resize((800, int(t_.height * 800 / t_.width)), Image.LANCZOS)
             px, py = 40, 26; im = Image.new("RGBA", (t_.width + 2 * px, t_.height + 2 * py), (0, 0, 0, 0))
             ImageDraw.Draw(im).rounded_rectangle((0, 0, im.width - 1, im.height - 1), 34, fill=BLUE)
@@ -163,11 +163,12 @@ def group(t0, t1, rows, y_bottom=640):
         if kind == "bp": ELS[-1].cnt_end = 0
         y += h + 14
 
-BP = {"новости", "вашего тура"}
+BP = {"новости", "вашего тура", "Eltour"}
 group(0.00, 1.84, [("s", "Air Astana,", 0.0, None), ("b", "вы серьёзно?", 0.70, None)])
 group(1.84, 3.86, [("s", "сразу две", 1.84, None), ("bb", "замечательные", 2.50, None), ("bp", "новости", 3.34, BLUE)])
 group(3.86, 5.92, [("s", "для наших", 3.86, None), ("bb", "путешественников", 4.46, None)])
-group(26.55, 29.92, [("s", "так что", 26.55, None), ("bb", "путешествуйте", 27.10, None), ("s", "вместе", 28.03, None)])
+group(26.55, 28.50, [("s", "так что", 26.55, None), ("bb", "путешествуйте", 27.10, None), ("s", "вместе с", 28.03, None)])
+group(28.50, 29.92, [("bp", "Eltour", 28.52, BLUE), ("s", "и Air Astana", 29.05, None)])
 group(29.92, 31.85, [("s", "а мы обязательно", 29.92, None), ("b", "поможем", 30.83, None)])
 group(31.85, TOTAL + 1, [("s", "в подборе", 31.85, None), ("bp", "вашего тура", 32.45, BLUE)])
 
@@ -195,33 +196,36 @@ def counter_plate(n_final, unit, t0, t1):
 cx = W / 2
 def P(t_in, t_out, n):
     BLOCKS.append((t_in, t_out))
-    ELS.append(El(pill(f"новость № {n}", 40, BLUE, WHITE, px=24, py=12), cx, 572, t_in, t_out, "rise", 0.22))
+    ELS.append(El(pill(f"новость № {n}", 42, BLUE, WHITE, px=26, py=13), cx, 300, t_in, t_out, "rise", 0.22))
 def add(el, pop=False, cnt=0):
     ELS.append(el)
     if pop: ELS[-1].cnt_end = cnt
+SM = lambda txt: small(txt, 54, WHITE)
+BIGW = lambda txt: big(txt, 210, WHITE)
+TOPY, LBLY = 520, 380
 
-# новость 1: 5.97 – 13.2
+# новость 1: 5.97 – 13.2  (верх — над головой, плашки — ниже лица)
 P(5.90, 13.20, 1)
-ELS.append(El(small("Air Astana", 56, NAVY, "SemiBold", shadow=False), cx, 664, 8.66, 13.20, "rise", 0.22))
-ELS.append(El(big("первая новость", 250, BLUE), cx, 820, 5.97, 7.28, "blur", 0.34))
-ELS.append(El(big("11 декабря", 250, BLUE), cx, 820, 7.30, 11.72, "blur", 0.34))
-ELS.append(El(big("Бангкок", 250, BLUE), cx, 820, 11.74, 13.20, "blur", 0.34))
-ELS.append(El(small("запускает", 50, (40, 56, 92), "Medium", shadow=False), cx, 975, 10.10, 11.74, "rise", 0.24))
-ELS.append(El(small("из Астаны", 50, (40, 56, 92), "Medium", shadow=False), cx, 975, 11.76, 13.20, "rise", 0.24))
-add(El(plate("прямые рейсы"), cx, 1190, 10.82, 13.20, "pop", 0.42), True, 0)
-ELS.append(El(pill("с 11 декабря", 50, WHITE, BLUE, w="Bold", px=36, py=17, border=(190, 214, 255)), cx, 1400, 11.80, 13.20, "rise", 0.24))
+ELS.append(El(SM("Air Astana"), cx, LBLY, 8.66, 13.20, "rise", 0.22))
+ELS.append(El(BIGW("первая новость"), cx, TOPY, 5.97, 7.28, "blur", 0.34))
+ELS.append(El(BIGW("11 декабря"), cx, TOPY, 7.30, 11.72, "blur", 0.34))
+ELS.append(El(BIGW("Бангкок"), cx, TOPY, 11.74, 13.20, "blur", 0.34))
+ELS.append(El(SM("запускает"), cx, 1140, 10.10, 11.74, "rise", 0.24))
+ELS.append(El(SM("из Астаны"), cx, 1140, 11.76, 13.20, "rise", 0.24))
+add(El(plate("прямые рейсы"), cx, 1290, 10.82, 13.20, "pop", 0.42), True, 0)
+ELS.append(El(pill("с 11 декабря", 50, WHITE, BLUE, w="Bold", px=36, py=17, border=(190, 214, 255)), cx, 1480, 11.80, 13.20, "rise", 0.24))
 # новость 2: 13.25 – 26.4
-P(13.22, FROST_OUT + 0.12, 2)
-ELS.append(El(small("направления", 56, NAVY, "SemiBold", shadow=False), cx, 636, 15.02, FROST_OUT + 0.12, "rise", 0.22))
-ELS.append(El(big("вторая новость", 250, BLUE), cx, 820, 13.25, 15.68, "blur", 0.34))
-ELS.append(El(big("Урумчи", 230, BLUE), cx, 790, 15.70, FROST_OUT + 0.12, "blur", 0.34))
-ELS.append(El(big("и Пекин", 230, BLUE), cx, 968, 15.95, FROST_OUT + 0.12, "blur", 0.34))
-ELS.append(El(small("при покупке даже", 50, (40, 56, 92), "Medium", shadow=False), cx, 1105, 16.82, FROST_OUT + 0.12, "rise", 0.24))
-ELS.append(El(small("минимального тарифа", 50, (40, 56, 92), "Medium", shadow=False), cx, 1163, 18.15, FROST_OUT + 0.12, "rise", 0.24))
+T2 = FROST_OUT + 0.12
+P(13.22, T2, 2)
+ELS.append(El(SM("направления"), cx, LBLY, 15.02, T2, "rise", 0.22))
+ELS.append(El(BIGW("вторая новость"), cx, TOPY, 13.25, 15.68, "blur", 0.34))
+ELS.append(El(BIGW("Урумчи и Пекин"), cx, TOPY, 15.70, T2, "blur", 0.34))
+ELS.append(El(SM("при покупке даже"), cx, 1090, 16.82, T2, "rise", 0.24))
+ELS.append(El(SM("минимального тарифа"), cx, 1152, 18.15, T2, "rise", 0.24))
 mk = counter_plate(2, "места багажа", 20.50, 20.80)
-add(El(plate("2 места багажа"), cx, 1320, 20.50, FROST_OUT + 0.12, "pop", 0.42, maker=mk), True, 0)
-ELS.append(El(pill("1-й — включён в тариф", 46, WHITE, BLUE, w="Bold", px=34, py=16, border=(190, 214, 255)), cx, 1505, 22.20, FROST_OUT + 0.12, "rise", 0.24))
-add(El(pill("2-й — бесплатно", 52, BLUE, WHITE, w="Black", px=40, py=20), cx, 1605, 25.66, FROST_OUT + 0.12, "pop", 0.40), True, 0)
+add(El(plate("2 места багажа"), cx, 1300, 20.50, T2, "pop", 0.42, maker=mk), True, 0)
+ELS.append(El(pill("1-й — включён в тариф", 46, WHITE, BLUE, w="Bold", px=34, py=16, border=(190, 214, 255)), cx, 1480, 22.20, T2, "rise", 0.24))
+add(El(pill("2-й — бесплатно", 52, BLUE, WHITE, w="Black", px=40, py=20), cx, 1585, 25.66, T2, "pop", 0.40), True, 0)
 
 # ---------- фон-стекло ----------
 def frost_layer(src):
@@ -259,12 +263,12 @@ def dots(fr, t):
     for i, (a, b) in enumerate(BLOCKS):
         if a <= t < b: cur = i
     if cur is None: return
-    d = ImageDraw.Draw(fr); x = W / 2 - (len(BLOCKS) - 1) * 15 - 36; y = 470
+    d = ImageDraw.Draw(fr); x = W / 2 - (len(BLOCKS) - 1) * 15 - 36; y = 228
     for i in range(len(BLOCKS)):
         if i == cur:
-            d.rounded_rectangle((x, y - 8, x + 72, y + 8), 8, fill=BLUE + (255,)); x += 72 + 14
+            d.rounded_rectangle((x - 2, y - 10, x + 74, y + 10), 10, fill=WHITE + (255,)); d.rounded_rectangle((x, y - 8, x + 72, y + 8), 8, fill=BLUE + (255,)); x += 72 + 14
         else:
-            d.ellipse((x, y - 8, x + 16, y + 8), fill=(120, 160, 230, 255) if i < cur else (200, 212, 235, 255)); x += 30
+            d.ellipse((x, y - 8, x + 16, y + 8), fill=(255, 255, 255, 235)); x += 30
 
 # ---------- зум камеры на лице ----------
 def zoom(t):
@@ -272,7 +276,8 @@ def zoom(t):
     if t < 1.84: return seg(0, 1.84, 1.0, 1.03)
     if t < 3.86: return seg(1.84, 3.86, 1.08, 1.11)
     if t < 6.3: return seg(3.86, 6.3, 1.0, 1.04)
-    if t < 26.4: return 1.0
+    if t < 13.22: return seg(6.3, 13.22, 1.0, 1.05)
+    if t < 26.4: return seg(13.22, 26.4, 1.0, 1.07)
     if t < 29.92: return seg(26.4, 29.92, 1.0, 1.04)
     if t < 31.85: return seg(29.92, 31.85, 1.09, 1.11)
     return seg(31.85, TOTAL, 1.0, 1.04)
@@ -297,12 +302,7 @@ def grain(fr, i):
 
 def render_frame(src, t):
     fr = apply_zoom(src, zoom(t)).convert("RGBA")
-    fa = frost_amount(t)
-    if fa:
-        fl = frost_layer(src).convert("RGBA")
-        if fa[0] == "full": fr = fl
-        else: fr.paste(fl, (0, 0), circle_mask(fa[1]))
-    if fa and fa[0] == "full": dots(fr, t)
+    dots(fr, t)
     for e in ELS: e.draw(fr, t)
     return fr.convert("RGB")
 
