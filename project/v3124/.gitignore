@@ -1,0 +1,5 @@
+*.mov
+*.wav
+*.mp4
+frames/
+out/
