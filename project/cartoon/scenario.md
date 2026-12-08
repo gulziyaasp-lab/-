@@ -84,9 +84,9 @@
 **Промпт**
 
 > Close-up of the friend, confident smile, holding up his phone and says: «Ты в Eltour писал?
-> Они на любые даты подберут!» ARMAN's eyes light up with hope.
+> Там Айгуль на любые даты подберёт!» ARMAN's eyes light up with hope.
 
-**Реплика.** Друг: «Ты в Eltour писал? Они на любые даты подберут!»
+**Реплика.** Друг: «Ты в Eltour писал? Там Айгуль на любые даты подберёт!»
 
 ## Сцена 6. В турагентстве
 
@@ -95,10 +95,10 @@
 > Bright modern travel agency office with beach posters on the walls, blue-and-white interior,
 > a plain blue sign on the wall with NO text and NO logo. ARMAN rushes in and sits at
 > the desk in front of a friendly female travel manager (black bob haircut, navy blazer). ARMAN says:
-> «Нам на море, вдвоём, прямо на Новый год!» The manager smiles, types on the computer,
+> «Айгуль, здравствуйте! Нам на море, вдвоём, прямо на Новый год!» The manager smiles, types on the computer,
 > and a tropical beach appears on the monitor.
 
-**Реплика.** Арман: «Нам на море, вдвоём, прямо на Новый год!»
+**Реплика.** Арман: «Айгуль, здравствуйте! Нам на море, вдвоём, прямо на Новый год!»
 
 ## Сцена 7. Менеджер нашла тур
 
@@ -107,7 +107,7 @@
 > The travel manager turns the monitor towards ARMAN, smiling: «Нашла! Вылет тридцать первого.»
 > ARMAN jumps up from his chair with joy and shakes her hand.
 
-**Реплика.** Менеджер: «Нашла! Вылет тридцать первого.»
+**Реплика.** Айгуль: «Нашла! Вылет тридцать первого.»
 
 ## Сцена 8. Дома — сюрприз
 
