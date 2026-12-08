@@ -36,7 +36,7 @@ for i in range(int(DUR * FPS)):
     fr = BG.resize((int(W * z), int(H * z))).crop((int(W * (z - 1) / 2), int(H * (z - 1) / 2), int(W * (z - 1) / 2) + W, int(H * (z - 1) / 2) + H)).convert("RGBA")
     put(fr, logo, W / 2, 760, 0.15, t, "pop")
     put(fr, L1, W / 2, 1010, 0.7, t); put(fr, L2, W / 2, 1110, 1.0, t); put(fr, L3, W / 2, 1180, 1.15, t)
-    put(fr, L4, W / 2, 1330, 1.5, t)
+    pass
     fade = eo((t - (DUR - 0.4)) / 0.4)
     if fade > 0: fr = Image.blend(fr, Image.new("RGBA", (W, H), (0, 0, 0, 255)), fade * 0)  # без затемнения: финал держится
     p.stdin.write(fr.convert("RGB").tobytes())
