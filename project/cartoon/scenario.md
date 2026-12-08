@@ -70,7 +70,8 @@
 
 **Промпт**
 
-> Bright modern travel agency office with beach posters on the walls. ARMAN rushes in and sits at
+> Bright modern travel agency office with beach posters on the walls, blue-and-white interior,
+> a plain blue sign on the wall with NO text and NO logo. ARMAN rushes in and sits at
 > the desk in front of a friendly female travel manager (black bob haircut, navy blazer). ARMAN says:
 > «Нам на море, вдвоём, прямо на Новый год!» The manager smiles, types on the computer,
 > and a tropical beach appears on the monitor.
@@ -120,7 +121,8 @@
 
 - Если генератор умеет делать видео из картинки, сначала сгенерируйте кадр с героями.
   Затем используйте этот же кадр как стартовый в каждой сцене: так лица не будут меняться.
-- Надписи и вывески с названием Eltour генераторы пишут с ошибками. Поэтому не просите вывеску в кадре:
-  логотип я наложу при монтаже.
+- Нигде не должно быть чужих названий: только Eltour. Генераторы пишут надписи с ошибками,
+  поэтому в промптах вывеска пустая (NO text, NO logo), а логотип Eltour я поставлю на неё при монтаже.
+  Если в клипе всё равно появится чужая надпись, я её закрою.
 - Реплики лучше генерировать сразу со звуком: Veo 3, Kling с липсинком или Hailuo.
   Если звука не будет, я озвучу героев отдельно.
