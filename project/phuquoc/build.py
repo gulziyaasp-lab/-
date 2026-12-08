@@ -26,11 +26,11 @@ PLAN = [
     (2, [("45181", 1.0, 0.45), ("11360", 6.0, 0.42), ("3667", 4.0, 0.36), ("45376", 9.0, 0.35)]),
     (3, [(MAP, "center", None)]),
     (4, [("49555", 2.0, 0.5), ("9902", 20.0, 0.5)]),
-    (5, [("2597", 2.0, 0.5), ("4686", 0.5, 0.3)]),
+    (5, [("2597", 2.0, 0.5), ("u2", 0.0, 0.5)]),
     (6, [(MAP, "south", None)]),
     (7, [("44395", 9.0, 0.5), ("4167", 1.0, 0.45)]),
     (8, [("11081", 3.0, 0.5), ("30424", 1.0, 0.5)]),
-    (9, [("41537", 6.0, 0.5), ("44389", 4.0, 0.42)]),
+    (9, [("u1", 0.0, 0.5), ("44389", 4.0, 0.42)]),
     (10, [("44499", 1.5, 0.62)]),
 ]
 SEGS = []  # (t0, t1, src, a, b)
@@ -166,15 +166,16 @@ def topshade():
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0)); im.putalpha(Image.fromarray((np.repeat(a, W, 1) * 255).astype(np.uint8))); return im
 
 # ---------- клипы ----------
+def SRC(src): return f"src/{src}.mov" if src.startswith("u") else f"src/{src}.mp4"
 class Clip:
     def __init__(self, src, start, cx, dur):
         self.n = int(round(dur * FPS)) + 2
-        info = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=width,height", "-of", "csv=p=0", f"src/{src}.mp4"], capture_output=True, text=True).stdout.split("\n")[0].split(",")
+        info = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=width,height", "-of", "csv=p=0", SRC(src)], capture_output=True, text=True).stdout.split("\n")[0].split(",")
         iw, ih = int(info[0]), int(info[1]); self.zw, self.zh = int(W * 1.08), int(H * 1.08)
         if iw > ih: cw = ih * 9 / 16; crop = f"crop={int(cw)}:{ih}:{int((iw - cw) * cx)}:0,"
         else: crop = ""
         vf = f"{crop}scale={self.zw}:{self.zh}:flags=lanczos,unsharp=5:5:0.6,fps={FPS}"
-        self.p = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", str(start), "-i", f"src/{src}.mp4", "-t", str(dur + 0.5), "-vf", vf,
+        self.p = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", str(start), "-i", SRC(src), "-t", str(dur + 0.5), "-vf", vf,
                                    "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
         self.last = None; self.i = 0
     def frame(self, k):
