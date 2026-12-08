@@ -13,7 +13,8 @@ def eo(x): x = clamp(x); return 1 - (1 - x) ** 3
 def eio(x): x = clamp(x); return x * x * (3 - 2 * x)
 def bo(x): x = clamp(x); k = 1.7; return 1 + (k + 1) * (x - 1) ** 3 + k * (x - 1) ** 2
 
-L = json.load(open("vo/lines.json"))
+VO = os.environ.get("VO", "vo"); OUTN = os.environ.get("OUTN", "phuquoc_v1")
+L = json.load(open(f"{VO}/lines.json"))
 GAP = 0.28; t = 0.35
 for l in L: l["t0"] = t; l["t1"] = t + l["dur"]; t = l["t1"] + GAP
 L[-1]["t1"] += 0.0; DUR = L[-1]["t1"] + 2.2
@@ -217,7 +218,7 @@ def audio():
             x = np.arange(int(0.25 * SR)) / SR; s = np.sin(2 * np.pi * (140 + 260 * np.exp(-x * 30)) * x) * np.exp(-x * 20); i = int((t0 + 1.32) * SR); wh[i:i + len(s)] += s * 0.35
     mix = vn + mn * gain * fade + wh
     mix = mix[:int((DUR + 0.05) * SR)]
-    mix.astype(np.float32).tofile("out/mix.f32")
+    mix.astype(np.float32).tofile(f"out/mix_{OUTN}.f32")
 
 # ---------- рендер ----------
 def main():
@@ -227,9 +228,9 @@ def main():
     MAPIMG.resize((540, 960)).save("/tmp/claude-0/s/581473754555/scratchpad/pq_map.jpg")
     audio()
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                            "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "out/mix.f32",
+                            "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", f"out/mix_{OUTN}.f32",
                             "-af", "loudnorm=I=-14:TP=-1.5", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
-                            "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", "-movflags", "+faststart", "out/phuquoc_v1.mp4"], stdin=subprocess.PIPE)
+                            "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", "-movflags", "+faststart", f"out/{OUTN}.mp4"], stdin=subprocess.PIPE)
     N = int(DUR * FPS); cur = None; cur_i = -1
     for fi in range(N):
         t = fi / FPS

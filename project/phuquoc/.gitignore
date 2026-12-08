@@ -2,3 +2,4 @@ src/
 out/
 vo/
 __pycache__/
+vo_*/

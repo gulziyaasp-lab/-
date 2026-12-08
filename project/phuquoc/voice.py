@@ -1,6 +1,9 @@
 """Мужской закадровый голос (piper dmitri). Пишет vo/NN.wav и vo/lines.json"""
 import json, os, subprocess, wave
-D = "/tmp/claude-0/s/581473754555/scratchpad/tts/vits-piper-ru_RU-dmitri-medium/ru_RU-dmitri-medium.onnx"
+import sys
+VOICE = sys.argv[1] if len(sys.argv) > 1 else "dmitri"
+D = f"/tmp/claude-0/s/581473754555/scratchpad/tts/vits-piper-ru_RU-{VOICE}-medium/ru_RU-{VOICE}-medium.onnx"
+VO = "vo" if VOICE == "dmitri" else f"vo_{VOICE}"
 LINES = [  # (озвучка, титр)
  ("Разбираемся, в каком районе Фукуока лучше остановиться.", "Разбираемся, в каком районе Фукуока лучше остановиться"),
  ("Север острова — эпицентр развлечений.", "Север острова — эпицентр развлечений"),
@@ -14,9 +17,9 @@ LINES = [  # (озвучка, титр)
  ("Сам остров небольшой: за час вы легко доберётесь из одной его части в другую.", "Сам остров небольшой: за час вы легко доберётесь из одной части в другую"),
  ("Подберём отель в нужном районе. Пишите в Элтур!", "Подберём отель в нужном районе — пишите в ELTOUR!"),
 ]
-os.makedirs("vo", exist_ok=True); out = []
+os.makedirs(VO, exist_ok=True); out = []
 for i, (say, sub) in enumerate(LINES):
-    p = f"vo/{i:02d}.wav"
+    p = f"{VO}/{i:02d}.wav"
     subprocess.run(["python3", "-m", "piper", "-m", D, "-f", p, "--length-scale", "0.97", "--sentence-silence", "0.15"], input=say.encode(), check=True, capture_output=True)
     w = wave.open(p); out.append({"sub": sub, "wav": p, "dur": round(w.getnframes() / w.getframerate(), 3)}); print(i, out[-1]["dur"], sub)
-json.dump(out, open("vo/lines.json", "w"), ensure_ascii=False, indent=1)
+json.dump(out, open(f"{VO}/lines.json", "w"), ensure_ascii=False, indent=1)
