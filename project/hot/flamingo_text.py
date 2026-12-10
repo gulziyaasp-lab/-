@@ -15,7 +15,11 @@ def sh_text(xy, t, f, fill, r=12, a=190):
     im.alpha_composite(l.filter(ImageFilter.GaussianBlur(r))); ImageDraw.Draw(im).text(xy, t, font=f, fill=fill, anchor="mm")
 lg = Image.open(os.path.join(HERE, "../cartoon/logo/eltour_white.png")).convert("RGBA"); lw = 230
 lg = lg.resize((lw, int(lg.height * lw / lg.width)), Image.LANCZOS); im.alpha_composite(lg, ((W - lw) // 2, 60))
-sh_text((W / 2, 1110), "ГОРЯЩИЕ ТУРЫ", F("InterDisplay-Black", 122), (255, 255, 255), r=14, a=210)
-sh_text((W / 2, 1222), "в декабре", F("InterDisplay-LightItalic", 92), (255, 226, 200))
-ImageDraw.Draw(im).rounded_rectangle((W / 2 - 170, 1290, W / 2 + 170, 1298), 4, fill=(255, 86, 38))
-im.convert("RGB").save(os.path.join(HERE, "out/flamingo_hot.jpg"), quality=95)
+sh_text((W / 2, 1085), "ГОРЯЩИЕ ТУРЫ", F("InterDisplay-Black", 122), (255, 255, 255), r=14, a=210)
+import sys
+SCRIPT = sys.argv[1] if len(sys.argv) > 1 else "great-vibes"
+SZ = {"great-vibes": 185, "marck-script": 120, "bad-script": 104, "lobster": 112}[SCRIPT]
+fs = ImageFont.truetype(os.path.join(HERE, f"fonts/{SCRIPT}-cyrillic-400-normal.ttf"), SZ)
+sh_text((W / 2, 1232), "в декабре", fs, (255, 214, 170), r=10, a=200)
+
+im.convert("RGB").save(os.path.join(HERE, f"out/flamingo_hot_{SCRIPT}.jpg"), quality=95)
