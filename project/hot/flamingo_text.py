@@ -20,6 +20,7 @@ import sys
 SCRIPT = sys.argv[1] if len(sys.argv) > 1 else "great-vibes"
 SZ = {"great-vibes": 185, "marck-script": 120, "bad-script": 104, "lobster": 112}[SCRIPT]
 fs = ImageFont.truetype(os.path.join(HERE, f"fonts/{SCRIPT}-cyrillic-400-normal.ttf"), SZ)
-sh_text((W / 2, 1232), "в декабре", fs, (255, 214, 170), r=10, a=200)
+COL = {"white": (255, 255, 255), "pink": (255, 128, 178), "gold": (244, 204, 120)}[sys.argv[2] if len(sys.argv) > 2 else "white"]
+sh_text((W / 2, 1232), "в декабре", fs, COL, r=10, a=200)
 
-im.convert("RGB").save(os.path.join(HERE, f"out/flamingo_hot_{SCRIPT}.jpg"), quality=95)
+im.convert("RGB").save(os.path.join(HERE, f"out/flamingo_hot_{SCRIPT}_{sys.argv[2] if len(sys.argv) > 2 else 'white'}.jpg"), quality=95)
