@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """«Сколько можно успеть в Дубае за 1 день?» — ролик ELTOUR, 1080×1920, ~18 с.
-Стоковые клипы Mixkit, заголовки разделов, логотип ELTOUR сверху, финальная карточка «22 года с нами» + кнопка с кликом."""
+Клипы (сток или присланные), заголовки разделов, финальная карточка с логотипом ELTOUR + кнопка с кликом."""
 import os, subprocess, math
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
@@ -98,22 +98,12 @@ def end_card(lt):
     if kl > 0:
         l, sh = logo(lw); l.putalpha(l.getchannel("A").point(lambda v: int(v * kl)))
         fr.alpha_composite(l, ((W - l.width) // 2, int(640 - l.height / 2 + 30 * (1 - kl))))
-    # «22 года с нами»
-    k2 = eo((lt - 0.45) / 0.5)
-    if k2 > 0:
-        num = shadowed(text_mask(["22"], F("Black", 210), 220), sh=0.35)
-        sub = shadowed(text_mask(["года с нами"], F("SemiBold", 54), 64), sh=0.35)
-        s = 0.7 + 0.3 * bo((lt - 0.45) / 0.55)
-        n2 = num.resize((int(num.width * s), int(num.height * s)), Image.LANCZOS); n2.putalpha(n2.getchannel("A").point(lambda v: int(v * k2)))
-        fr.alpha_composite(n2, ((W - n2.width) // 2, int(830 - n2.height / 2 + 40)))
-        s2 = sub.copy(); s2.putalpha(sub.getchannel("A").point(lambda v: int(v * k2)))
-        fr.alpha_composite(s2, ((W - s2.width) // 2, int(1010 + 20 * (1 - k2))))
     # кнопка
-    k3 = eo((lt - 0.9) / 0.45)
+    k3 = eo((lt - 0.6) / 0.45)
     click = 2.15
     if k3 > 0:
         press = 1 - 0.07 * math.exp(-((lt - click) / 0.08) ** 2)
-        bw, bh = 520 * press, 118 * press; cx, cy = W / 2, 1230 + 30 * (1 - k3)
+        bw, bh = 520 * press, 118 * press; cx, cy = W / 2, 930 + 30 * (1 - k3)
         lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
         dl.rounded_rectangle((cx - bw / 2, cy - bh / 2 + 10, cx + bw / 2, cy + bh / 2 + 10), bh / 2, fill=(0, 20, 60, int(90 * k3)))
         dl.rounded_rectangle((cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2), bh / 2, fill=(255, 255, 255, int(255 * k3)))
