@@ -21,32 +21,25 @@ def shadow(box, r, blur, a, dy, col=(0, 0, 0)):
 
 # логотип
 lg = Image.open(os.path.join(HERE, "../cartoon/logo/eltour_white.png")).convert("RGBA"); lw = 250
-lg = lg.resize((lw, int(lg.height * lw / lg.width)), Image.LANCZOS); im.alpha_composite(lg, ((W - lw) // 2, 80))
+lg = lg.resize((lw, int(lg.height * lw / lg.width)), Image.LANCZOS); im.alpha_composite(lg, ((W - lw) // 2, 190))
 d = ImageDraw.Draw(im)
 # заголовок
-d.text((W / 2, 270), "Отзыв туриста", font=F("InterDisplay-Black", 96), fill=WHITE, anchor="mm")
+d.text((W / 2, 380), "Отзыв туриста", font=F("InterDisplay-Black", 96), fill=WHITE, anchor="mm")
 # звёзды
 def star(cx, cy, r, fill):
     pts = [(cx + (r if i % 2 == 0 else r * 0.45) * math.cos(-math.pi / 2 + i * math.pi / 5),
             cy + (r if i % 2 == 0 else r * 0.45) * math.sin(-math.pi / 2 + i * math.pi / 5)) for i in range(10)]
     d.polygon(pts, fill=fill)
-for i in range(5): star(W / 2 + (i - 2) * 58, 370, 24, GOLD)
-# цитата
-q = ["«Спасибо Вам большое", "за организацию отдыха", "и внимательное отношение", "ко всем вопросам", "и на каждом этапе»"]
-fq = F("InterDisplay-MediumItalic", 50)
-y = 455
-for line in q:
-    d.text((W / 2, y), line, font=fq, fill=WHITE, anchor="mt"); y += 62
+for i in range(5): star(W / 2 + (i - 2) * 58, 480, 24, GOLD)
+y = 520
 # скриншот переписки
 sc_im = Image.open(os.path.join(HERE, "src/review_dubai.jpg")).convert("RGB")
-sw = 690; sh_ = int(sc_im.height * sw / sc_im.width); sc_im = sc_im.resize((sw, sh_), Image.LANCZOS)
+sw = 900; sh_ = int(sc_im.height * sw / sc_im.width); sc_im = sc_im.resize((sw, sh_), Image.LANCZOS)
 sx, sy = (W - sw) // 2, y + 40
 shadow((sx, sy, sx + sw, sy + sh_), 40, 30, 170, 18)
 m = Image.new("L", (sw, sh_), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, sw - 1, sh_ - 1), 40, fill=255)
 im.paste(sc_im, (sx, sy), m)
 d = ImageDraw.Draw(im)
 d.rounded_rectangle((sx, sy, sx + sw, sy + sh_), 40, outline=(255, 255, 255, 200), width=4)
-# подпись
-d.text((W / 2, sy + sh_ + 70), "Спасибо за доверие!  Ждём вас снова", font=F("Inter-SemiBold", 40), fill=WHITE, anchor="mm")
 im.convert("RGB").save(os.path.join(HERE, "out/review_dubai.jpg"), quality=94)
-print(sy + sh_ + 70)
+print(sy + sh_)
