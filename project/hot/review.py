@@ -24,14 +24,13 @@ lg = Image.open(os.path.join(HERE, "../cartoon/logo/eltour_white.png")).convert(
 lg = lg.resize((lw, int(lg.height * lw / lg.width)), Image.LANCZOS); im.alpha_composite(lg, ((W - lw) // 2, 80))
 d = ImageDraw.Draw(im)
 # заголовок
-d.text((W / 2, 225), "ОТЗЫВ ТУРИСТА", font=F("Inter-Bold", 34), fill=GOLD, anchor="mm")
-d.text((W / 2, 300), "Вернулись из Дубая", font=F("InterDisplay-Black", 84), fill=WHITE, anchor="mm")
+d.text((W / 2, 270), "Отзыв туриста", font=F("InterDisplay-Black", 96), fill=WHITE, anchor="mm")
 # звёзды
 def star(cx, cy, r, fill):
     pts = [(cx + (r if i % 2 == 0 else r * 0.45) * math.cos(-math.pi / 2 + i * math.pi / 5),
             cy + (r if i % 2 == 0 else r * 0.45) * math.sin(-math.pi / 2 + i * math.pi / 5)) for i in range(10)]
     d.polygon(pts, fill=fill)
-for i in range(5): star(W / 2 + (i - 2) * 58, 385, 24, GOLD)
+for i in range(5): star(W / 2 + (i - 2) * 58, 370, 24, GOLD)
 # цитата
 q = ["«Спасибо Вам большое", "за организацию отдыха", "и внимательное отношение", "ко всем вопросам", "и на каждом этапе»"]
 fq = F("InterDisplay-MediumItalic", 50)
