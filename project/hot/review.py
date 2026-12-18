@@ -9,10 +9,10 @@ BLUE = (37, 99, 235); NAVY = (12, 22, 52); WHITE = (255, 255, 255); GOLD = (250,
 
 bg = Image.open(os.path.join(HERE, "src/dubai_bg.png")).convert("RGB")
 sc = max(W / bg.width, H / bg.height); bg = bg.resize((int(bg.width * sc) + 1, int(bg.height * sc) + 1), Image.LANCZOS)
-x0 = (bg.width - W) // 2; bg = bg.crop((x0, 0, x0 + W, H)).filter(ImageFilter.GaussianBlur(10)).convert("RGBA")
+x0 = (bg.width - W) // 2; bg = bg.crop((x0, 0, x0 + W, H)).filter(ImageFilter.GaussianBlur(1.2)).convert("RGBA")
 ov = Image.new("RGBA", (W, H)); od = ImageDraw.Draw(ov)
 for y in range(H):
-    k = y / H; od.line((0, y, W, y), fill=(10, 20, 48, int(150 + 70 * abs(k - 0.35))))
+    k = y / H; od.line((0, y, W, y), fill=(10, 20, 48, int(max(40, 170 - 260 * k) if k < 0.6 else 40 + 200 * (k - 0.6))))
 bg.alpha_composite(ov); im = bg; d = ImageDraw.Draw(im)
 
 def shadow(box, r, blur, a, dy, col=(0, 0, 0)):
