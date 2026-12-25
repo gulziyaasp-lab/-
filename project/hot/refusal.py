@@ -14,7 +14,8 @@ T = dict(
     tag="Китай, Хайнань",
     title=["ОТКАЗНОЙ", "ТУР"],
     sub="Санья, бухта Дадунхай, из Астаны",
-    pills=[["Вылет 2 января", "6 ночей"], ["Цена на двоих"]],
+    date="ВЫЛЕТ 2 ЯНВАРЯ",
+    pills=[["6 ночей", "Цена на двоих"]],
     hotel="Sanya Pearl River Garden Hotel",
     room="Deluxe Ocean View, King size",
     price="1 330 000 ₸*",
@@ -56,18 +57,29 @@ def star(d, cx, cy, r, fill):
 
 def build(T):
     im = background(T["bg"], T["fx"]); d = ImageDraw.Draw(im)
-    X = 110
+    X = 70
     # плашка-тег и сайт
     ft = M(800, 38); tw = d.textlength(T["tag"], font=ft)
     d.rounded_rectangle((X, 232, X + tw + 68, 310), 39, fill=ORANGE)
     d.text((X + 34, 271), T["tag"], font=ft, fill=WHITE, anchor="lm")
-    d.text((W - 110, 271), "eltour.kz", font=M(800, 36), fill=WHITE, anchor="rm")
+    d.text((W - 70, 271), "eltour.kz", font=M(800, 36), fill=WHITE, anchor="rm")
     # заголовок
-    fT = M(900, 140)
-    items = [(X - 4, 345 + i * 150, l, fT, WHITE) for i, l in enumerate(T["title"])]
-    shadow_text(im, items, blur=10, alpha=110)
-    y = 345 + len(T["title"]) * 150 + 25
-    shadow_text(im, [(X, y, T["sub"], M(700, 38), WHITE)]); y += 80
+    TX = 66; size = 220
+    while max(d.textlength(l, font=M(900, size)) for l in T["title"]) > W - 2 * TX: size -= 2
+    fT = M(900, size); lh = int(size * 1.02)
+    items = [(TX - 4, 335 + i * lh, l, fT, WHITE) for i, l in enumerate(T["title"])]
+    shadow_text(im, items, blur=12, alpha=120)
+    y = 335 + len(T["title"]) * lh + 30
+    shadow_text(im, [(X, y, T["sub"], M(700, 38), WHITE)]); y += 82
+    # дата вылета — крупно, белая плашка
+    fdt = M(900, 70); dw = d.textlength(T["date"], font=fdt) + 76
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sh).rounded_rectangle((X, y + 8, X + dw, y + 112), 30, fill=(0, 0, 0, 80))
+    im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10)))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((X, y, X + dw, y + 104), 30, fill=WHITE)
+    d.text((X + dw / 2, y + 54), T["date"], font=fdt, fill=(24, 70, 170), anchor="mm")
+    y += 128
     # пилюли
     fp = M(700, 34)
     for row in T["pills"]:
