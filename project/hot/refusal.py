@@ -11,8 +11,8 @@ WHITE = (255, 255, 255)
 def M(w, s): return ImageFont.truetype(f"{D}/fonts/montserrat-{w}.ttf", s)
 
 T = dict(
-    tag="Отказной тур",
-    title=["Отдых", "на Хайнане"],
+    tag="Китай, Хайнань",
+    title=["ОТКАЗНОЙ", "ТУР"],
     sub="Санья, бухта Дадунхай, из Астаны",
     pills=[["Вылет 2 января", "6 ночей"], ["Цена на двоих"]],
     hotel="Sanya Pearl River Garden Hotel",
@@ -63,10 +63,10 @@ def build(T):
     d.text((X + 34, 271), T["tag"], font=ft, fill=WHITE, anchor="lm")
     d.text((W - 110, 271), "eltour.kz", font=M(800, 36), fill=WHITE, anchor="rm")
     # заголовок
-    fT = M(900, 112)
-    items = [(X - 4, 350 + i * 125, l, fT, WHITE) for i, l in enumerate(T["title"])]
+    fT = M(900, 140)
+    items = [(X - 4, 345 + i * 150, l, fT, WHITE) for i, l in enumerate(T["title"])]
     shadow_text(im, items, blur=10, alpha=110)
-    y = 350 + len(T["title"]) * 125 + 20
+    y = 345 + len(T["title"]) * 150 + 25
     shadow_text(im, [(X, y, T["sub"], M(700, 38), WHITE)]); y += 80
     # пилюли
     fp = M(700, 34)
