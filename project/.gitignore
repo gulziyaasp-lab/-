@@ -6,3 +6,4 @@ fonts/*.tgz
 __pycache__/
 tour/out/
 fonts/pf/
+fonts/osw/
