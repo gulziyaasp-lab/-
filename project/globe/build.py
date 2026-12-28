@@ -19,8 +19,8 @@ BG = np.array([30, 31, 34], np.float32)
 EARTH_KM = 6371.0
 
 INTRO_CLIP = "/root/.claude/uploads/570c7e53-75bc-5277-a635-0b2b2ecd1b90/41086794-c24b7276-6182-481c-b32a-f954df568b6b.mov"
-INTRO_T = 3.2
-MUSIC = f"{D}/../hot/src/music_summer.mp3"
+INTRO_T = 3.45
+MUSIC = f"{D}/src/ref_audio.wav"  # звук из видео-примера
 
 FONT = "/usr/share/fonts/opentype/inter/Inter-SemiBold.otf"
 FONT_B = "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
@@ -102,7 +102,7 @@ def project(pts, n, e, u, h):
     return np.stack([x, y], 1), vis
 
 # ---------- таймлайн ----------
-def leg_time(km): return 0.55 + 0.34 * math.log(1 + km / 250)
+def leg_time(km): return 0.5 + 0.30 * math.log(1 + km / 250)
 
 def h_for(width_rad): return float(np.clip(width_rad / (2 * TANX), 0.32, 7.0))
 
@@ -130,7 +130,7 @@ def build_timeline():
             t += dur + 0.12
     end_t0 = t + 0.3
     cam_keys.append((end_t0, vec(44, 52), GLOBE_H))
-    total = end_t0 + 3.8
+    total = end_t0 + 4.5
     cam_keys.append((total, vec(44, 66), GLOBE_H))
     return legs, cam_keys, total, end_t0
 
@@ -421,7 +421,7 @@ if __name__ == "__main__":
     ff.stdin.close(); ff.wait()
     dur = nf / FPS
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", silent, "-i", MUSIC, "-filter_complex",
-                    f"[1:a]atrim=0:{dur},afade=t=in:d=0.3,afade=t=out:st={dur - 1.5}:d=1.5,loudnorm=I=-14:TP=-1.5[a]",
+                    f"[1:a]atrim=0:{dur},afade=t=in:d=0.3,afade=t=out:st={dur - 0.8}:d=0.8,loudnorm=I=-14:TP=-1.5[a]",
                     "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest",
                     f"{D}/out/globe.mp4"], check=True)
     os.remove(silent); print("ok")
