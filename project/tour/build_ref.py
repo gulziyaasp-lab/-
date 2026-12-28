@@ -172,7 +172,7 @@ def brand(dst, dark=True, a=1.0):
     put(dst, m, x, y - 4, a); put(dst, tx, x + ic.width + 10 - pad, y - pad, a)
 
 # ================= СЦЕНЫ =================
-S = [0.0, 3.8, 8.0, 12.6, 17.2]; TOTAL = 21.6
+S = [0.0, 3.8, 8.0, 12.6, 17.2, 22.2]; TOTAL = 27.4
 
 def sc_intro(c, t):
     c.alpha_composite(full_photo("eiffel", t, 4.2, (0.5, 0.45)))
@@ -238,6 +238,44 @@ def sc_rome(c, t):
     s, p = timg("индивидуальные экскурсии с гидом", "Bold", 32, GREY); blur_in(c, s, W / 2, 1490, (t - 2.0) / 0.5, p)
     brand(c, False)
 
+FLIGHTS = [("30.12", "NQZ", "IST", "TK 355", "02:35–06:35"), ("30.12", "IST", "CDG", "TK 1821", "07:55–09:35"),
+           ("03.01", "CDG", "FCO", "AZ 319", "11:40–13:45"), ("06.01", "FCO", "IST", "TK 1862", "11:15–15:55"),
+           ("06.01", "IST", "NQZ", "TK 354", "18:20–01:30")]
+_rows = {}
+def flight_row(k):
+    if k in _rows: return _rows[k]
+    dt, a, b, fl, tm = FLIGHTS[k]; w, h, pad = 860, 116, 40
+    im = Image.new("RGBA", (w + pad * 2, h + pad * 2), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((pad, pad + 10, pad + w, pad + h + 10), 30, fill=(20, 30, 60, 60))
+    im = im.filter(ImageFilter.GaussianBlur(14)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((pad, pad, pad + w, pad + h), 30, fill=(255, 255, 255, 255))
+    if k >= 3:   # обратные рейсы 6 января — выделены
+        d.rounded_rectangle((pad, pad, pad + w, pad + h), 30, outline=BLUE + (255,), width=5)
+    cy = pad + h / 2
+    d.text((pad + 34, cy), dt, font=F("Bold", 34), fill=GREY, anchor="lm")
+    d.text((pad + 150, cy), a, font=F("osw", 54), fill=INK, anchor="lm")
+    aw = d.textlength(a, font=F("osw", 54))
+    ar = arrow(BLUE, 44, 28, 6); im.alpha_composite(ar, (int(pad + 150 + aw + 16), int(cy - 14)))
+    d.text((pad + 150 + aw + 76, cy), b, font=F("osw", 54), fill=INK, anchor="lm")
+    d.text((pad + 465, cy), fl, font=F("Bold", 32), fill=BLUE, anchor="lm")
+    d.text((pad + w - 34, cy), tm, font=F("SemiBold", 32), fill=INK, anchor="rm")
+    _rows[k] = (im, pad); return _rows[k]
+
+def sc_return(c, t):
+    c.alpha_composite(BG)
+    s, p = timg("6 января · возвращение в Казахстан", "Bold", 38, INK); blur_in(c, s, W / 2, 210, (t - 0.45) / 0.5, p)
+    row = title_row([("РИМ", INK), ("→", BLUE), ("АСТАНА", BLUE)], 112); blur_in(c, row, W / 2, 258, (t - 0.6) / 0.6)
+    s, p = timg("все перелёты программы", "Bold", 32, GREY); blur_in(c, s, W / 2, 440, (t - 0.85) / 0.5, p)
+    for k in range(len(FLIGHTS)):
+        im, pad = flight_row(k); pk = (t - 0.9 - k * 0.16) / 0.55; e = eo(pk)
+        if pk > 0:
+            src = im if e > 0.9 else im.filter(ImageFilter.GaussianBlur(10 * (1 - e)))
+            put(c, src, W / 2 - im.width / 2 + (1 - e) * 120, 520 + k * 140 - pad, min(1, pk * 1.6))
+    pop_tag(c, tag("Turkish Airlines · ITA Airways", BLACK, WHITE, 40), W / 2, 1290, (t - 2.0) / 0.4)
+    pop_tag(c, tag("бизнес-класс на всех сегментах", BLUE, WHITE, 46), W / 2, 1385, (t - 2.2) / 0.45)
+    s, p = timg("выезд из Palazzo Ripetta · прилёт в Астану 7 января в 01:30", "Bold", 30, GREY); blur_in(c, s, W / 2, 1450, (t - 2.4) / 0.5, p)
+    brand(c, False)
+
 def sc_out(c, t):
     c.alpha_composite(full_photo("colosseum", t, 4.4, (0.5, 0.5), 1.12, 1.02))
     s, p = timg("Париж + Рим · 30.12 — 07.01", "Bold", 38, WHITE, True); blur_in(c, s, W / 2, 230, (t - 0.5) / 0.5, p)
@@ -245,11 +283,15 @@ def sc_out(c, t):
     pop_tag(c, tag("пишите в Direct — соберём тур", BLUE, WHITE, 44), W / 2, 500, (t - 1.2) / 0.45)
     s, p = timg("перелёты, отели, гиды и трансферы — под ключ", "Medium", 30, (230, 232, 236), True)
     blur_in(c, s, W / 2, 560, (t - 1.5) / 0.5, p)
+    # контакты менеджера
+    s, p = timg("EL TOUR · Дарига Амраева", "Bold", 38, WHITE, True); blur_in(c, s, W / 2, 1250, (t - 1.8) / 0.5, p)
+    s, p = timg("+7 701 888 92 53", "osw", 104, WHITE, True); blur_in(c, s, W / 2, 1300, (t - 2.0) / 0.55, p)
+    s, p = timg("sales@eltour.kz · eltour.kz", "SemiBold", 36, (230, 232, 236), True); blur_in(c, s, W / 2, 1450, (t - 2.2) / 0.5, p)
     brand(c, True)
 
-SCENES = [sc_intro, sc_flight, sc_paris, sc_rome, sc_out]
+SCENES = [sc_intro, sc_flight, sc_paris, sc_rome, sc_return, sc_out]
 # круговые переходы: (момент, центр)
-CIRC = {1: (60, H - 60), 2: (60, H - 60), 3: (W - 60, H - 60), 4: (W / 2, H * 0.5)}
+CIRC = {1: (60, H - 60), 2: (60, H - 60), 3: (W - 60, H - 60), 4: (60, H - 60), 5: (W / 2, H * 0.5)}
 TRD = 0.7
 
 def frame(t):
@@ -259,7 +301,7 @@ def frame(t):
     # круговое раскрытие новой сцены поверх старой
     if i > 0 and t - S[i] < TRD:
         old = Image.new("RGBA", (W, H), (0, 0, 0, 255)); SCENES[i - 1](old, t - S[i - 1])
-        if i == 4:   # как в референсе: сцена очищается до фона, затем круг
+        if i == 5:   # как в референсе: сцена очищается до фона, затем круг
             old = Image.blend(old, BG, eio((t - S[i]) / (TRD * 0.35)))
         e = eio((t - S[i]) / TRD); cx, cy = CIRC[i]
         R = math.hypot(max(cx, W - cx), max(cy, H - cy)) * e
@@ -285,7 +327,8 @@ def sfx():
     def tick():
         tt = np.arange(int(0.025 * SR)) / SR; return np.sin(2 * np.pi * 2400 * tt) * np.exp(-tt * 220)
     for k in range(1, len(S)): add(S[k] - 0.2, whoosh(), -15)
-    for s0, tags_ in ((0, [1.2]), (S[1], [1.2, 1.4, 1.65]), (S[2], [1.8]), (S[3], [1.8]), (S[4], [1.2])):
+    for k in range(5): add(S[4] + 0.9 + k * 0.16, pop(700, 0.07), -23)
+    for s0, tags_ in ((0, [1.2]), (S[1], [1.2, 1.4, 1.65]), (S[2], [1.8]), (S[3], [1.8]), (S[4], [2.0, 2.2]), (S[5], [1.2])):
         for tg in tags_: add(s0 + tg, pop(), -19)
     for s0, nmax in ((S[2], 3), (S[3], 8)):
         for k in range(1, nmax + 1):
