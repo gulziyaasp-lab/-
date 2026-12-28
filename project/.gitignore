@@ -4,3 +4,5 @@ qa/frames/
 fonts/fontsource/
 fonts/*.tgz
 __pycache__/
+tour/out/
+fonts/pf/
