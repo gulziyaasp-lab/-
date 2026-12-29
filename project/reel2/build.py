@@ -12,6 +12,28 @@ OSW = HERE + "/../fonts/Oswald-{}.ttf"
 F7 = ImageFont.truetype(OSW.format(700), 64); F6 = ImageFont.truetype(OSW.format(600), 60)
 TEXT_Y = int(H * 0.37)
 
+def ease(x):
+    x = max(0.0, min(1.0, x)); return 1 - (1 - x) ** 3
+def back(x):
+    x = max(0.0, min(1.0, x)); c = 1.4; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2
+
+_card = []
+def profile_card():
+    """Скрин страницы eltour.kz со скруглёнными углами и тенью."""
+    if _card: return _card[0]
+    src = Image.open(HERE + "/src/profile.jpg").convert("RGB")
+    cw = 940; ch = round(src.height * cw / src.width); r = 44
+    src = src.resize((cw, ch), Image.LANCZOS)
+    m = Image.new("L", (cw * 3, ch * 3), 0)
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, cw * 3 - 1, ch * 3 - 1), r * 3, fill=255)
+    m = m.resize((cw, ch), Image.LANCZOS)
+    pad = 60; out = Image.new("RGBA", (cw + 2 * pad, ch + 2 * pad), (0, 0, 0, 0))
+    sh = Image.new("L", out.size, 0); sh.paste(m, (pad, pad + 14))
+    out.putalpha(sh.filter(ImageFilter.GaussianBlur(22)).point(lambda v: int(v * 0.6)))
+    card = src.convert("RGBA"); card.putalpha(m)
+    out.alpha_composite(card, (pad, pad))
+    _card.append(out); return out
+
 _tc = {}
 def text_block(txt, font, lh):
     if txt in _tc: return _tc[txt]
@@ -52,10 +74,41 @@ def compose(buf, label, lt, dur, k):
     w, h = W / z, H / z; x0, y0 = (W - w) / 2, (H - h) / 2
     fr = fr.transform((W, H), Image.EXTENT, (x0, y0, x0 + w, y0 + h), Image.BICUBIC).convert("RGBA")
     im, a = overlay(label, lt, dur)
+    ty = TEXT_Y
+    if label == "END":
+        p = ease((lt - 0.9) / 0.55)
+        ty = int(TEXT_Y - 150 * ease((lt - 0.9) / 0.45))
+        if p > 0:
+            fr.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, int(70 * p))))
+            c = profile_card(); sc = 0.9 + 0.1 * back(p)
+            cw, ch = int(c.width * sc), int(c.height * sc)
+            cc = c.resize((cw, ch), Image.LANCZOS)
+            if p < 1: cc.putalpha(cc.getchannel("A").point(lambda v: int(v * min(1, p * 1.6))))
+            fr.alpha_composite(cc, ((W - cw) // 2, int(1190 + 260 * (1 - p)) - ch // 2))
     if a > 0.01:
         if a < 1: im = im.copy(); im.putalpha(im.getchannel("A").point(lambda v: int(v * a)))
-        fr.alpha_composite(im, ((W - im.width) // 2, TEXT_Y - im.height // 2))
+        fr.alpha_composite(im, ((W - im.width) // 2, ty - im.height // 2))
     return fr.convert("RGB")
+
+def make_music(total):
+    """Трек из референса: вступление 0–3.87 с, дальше петля грува 3.87–8.91 (16 полудолей), затухание в конце."""
+    import wave
+    ref = HERE + "/../ref2/ref.mp4"; wav = HERE + "/out/music_src.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", ref, "-vn", "-ac", "2", "-ar", "48000", wav], check=True)
+    w = wave.open(wav); sr = w.getframerate()
+    x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32).reshape(-1, 2) / 32768
+    a, b = int(3.87 * sr), int(8.91 * sr); xf = int(0.03 * sr)
+    out = x[:a].copy(); loop = x[a:b]
+    while len(out) < total * sr + sr:
+        seg = loop.copy(); r = np.linspace(0, 1, xf)[:, None]
+        seg[:xf] = seg[:xf] * r + out[-xf:] * (1 - r) if False else seg[:xf]
+        out = np.concatenate([out, seg])
+    out = out[:int(total * sr)]
+    f = int(1.2 * sr); out[-f:] *= np.linspace(1, 0, f)[:, None] ** 1.5
+    out[:int(0.01 * sr)] *= np.linspace(0, 1, int(0.01 * sr))[:, None]
+    dst = HERE + "/out/music.wav"; o = wave.open(dst, "wb"); o.setnchannels(2); o.setsampwidth(2); o.setframerate(sr)
+    o.writeframes((np.clip(out, -1, 1) * 32767).astype(np.int16).tobytes()); o.close()
+    return dst
 
 def main():
     out = sys.argv[1]
@@ -69,8 +122,8 @@ def main():
         sh.save(out); return
     total = sum(d for _, _, d, _ in SHOTS)
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
-        "-i", "-", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-t", f"{total:.3f}",
-        "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k",
+        "-i", "-", "-i", make_music(total), "-t", f"{total:.3f}",
+        "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
         "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     for k, (f, a, d, l) in enumerate(SHOTS):
         n = int(round(d * FPS))
