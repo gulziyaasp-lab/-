@@ -25,10 +25,10 @@ def text_block(txt, font, lh):
     sh = sh.filter(ImageFilter.GaussianBlur(9)); sh.alpha_composite(im)
     _tc[txt] = sh; return sh
 
-END = "Подберём отель мечты\nEL TOUR"
+END = "ПОДПИСЫВАЙТЕСЬ —\nПОДБЕРЁМ САМЫЕ\nЛУЧШИЕ ОТЕЛИ"
 def overlay(label, lt, dur):
     if label == "HOOK": im = text_block(HOOK, F7, 84)
-    elif label == "END": im = text_block(END, F6, 80)
+    elif label == "END": im = text_block(END, F7, 84)
     else: im = text_block(label, F6, 80)
     a = min(1, lt / 0.12) if label in ("HOOK", "END") else 1.0
     return im, a
