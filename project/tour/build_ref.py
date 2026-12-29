@@ -127,6 +127,53 @@ def place_card(dst, im, cx, cy, ang, scale, alpha, blur):
     if blur > 0.4: s = s.filter(ImageFilter.GaussianBlur(blur))
     put(dst, s, cx - s.width / 2, cy - s.height / 2, alpha)
 
+# ---------- видео-клипы пользователя ----------
+class Vid:
+    """последовательное чтение клипа через ffmpeg (кадры 30 fps, нужный размер, обрезка по центру)"""
+    def __init__(self, path, start, w, h):
+        self.path, self.start, self.w, self.h = path, start, w, h
+        self.p = None; self.idx = -1; self.last = None
+    def _open(self, i):
+        if self.p: self.p.kill()
+        ss = self.start + i / FPS
+        self.p = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{ss:.3f}", "-i", self.path, "-vf",
+            f"fps={FPS},scale={self.w}:{self.h}:force_original_aspect_ratio=increase,crop={self.w}:{self.h}",
+            "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        self.idx = i - 1
+    def get(self, lt):
+        i = max(0, int(lt * FPS))
+        if self.p is None or i <= self.idx - 1 or i > self.idx + 90:
+            if i == self.idx and self.last is not None: return self.last
+            self._open(i)
+        while self.idx < i:
+            buf = self.p.stdout.read(self.w * self.h * 3)
+            if len(buf) < self.w * self.h * 3: break
+            self.last = Image.frombuffer("RGB", (self.w, self.h), buf).copy(); self.idx += 1
+        return self.last
+
+VD = f"{HERE}/vid/"
+V_INTRO = Vid(VD + "v2.mp4", 0.0, W, H)          # Лувр: проход к пирамиде
+V_FLIGHT = Vid(VD + "v2.mp4", 8.0, 380, 660)    # Лувр: общий план
+V_PARIS = Vid(VD + "v1.mp4", 2.5, 380, 660)     # Триумфальная арка ночью
+
+_vmask = {}
+def vid_card(frame_rgb, r=40):
+    w, h = frame_rgb.size
+    if (w, h) not in _vmask:
+        m = Image.new("L", (w, h), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, w - 1, h - 1), r, fill=255)
+        pad = 60; sh = Image.new("RGBA", (w + pad * 2, h + pad * 2), (0, 0, 0, 0))
+        ImageDraw.Draw(sh).rounded_rectangle((pad, pad + 18, pad + w, pad + h + 18), r, fill=(20, 30, 60, 90))
+        _vmask[(w, h)] = (m, sh.filter(ImageFilter.GaussianBlur(22)))
+    m, sh = _vmask[(w, h)]
+    out = sh.copy(); im = frame_rgb.convert("RGBA"); im.putalpha(m); out.alpha_composite(im, (60, 60))
+    return out
+
+def darken(im):
+    g = np.zeros((H, 1), np.float32); yy = np.arange(H)
+    g[:, 0] = np.clip(1 - yy / 900, 0, 1) ** 1.3 * 0.62 + np.clip((yy - 1300) / 620, 0, 1) ** 1.5 * 0.55
+    ov = Image.fromarray(np.dstack([np.zeros((H, W, 3), np.uint8), np.repeat((g * 255).astype(np.uint8), W, 1)]), "RGBA")
+    im = im.convert("RGBA"); im.alpha_composite(ov); return im
+
 def fan(dst, names, t, cy=840, focus=None):
     """три карточки: центральная прилетает первой, боковые раскрываются веером"""
     focus = focus or [(0.5, 0.5)] * 3
@@ -136,7 +183,7 @@ def fan(dst, names, t, cy=840, focus=None):
         p = (t - dl) / 0.75; e = eo(p)
         if p <= 0: continue
         drift = (t - dl) * 6               # медленный дрейф после появления
-        im = card(nm, w, h, focus[[0, 2, 1][k]])
+        im = vid_card(nm.get(t)) if isinstance(nm, Vid) else card(nm, w, h, focus[[0, 2, 1][k]])
         sc = 0.55 + 0.45 * e
         place_card(dst, im, W / 2 + dx * e, cy + 260 * (1 - e) + dy * e - drift * (1 if dx == 0 else 0.5),
                    ang * e, sc, min(1, p * 1.6), 16 * (1 - e))
@@ -175,7 +222,7 @@ def brand(dst, dark=True, a=1.0):
 S = [0.0, 3.8, 8.0, 12.6, 17.2, 22.2]; TOTAL = 27.4
 
 def sc_intro(c, t):
-    c.alpha_composite(full_photo("eiffel", t, 4.2, (0.5, 0.45)))
+    c.alpha_composite(darken(V_INTRO.get(t)))
     s, p = timg("новогоднее путешествие", "Bold", 40, WHITE, True); blur_in(c, s, W / 2, 230, (t - 0.2) / 0.5, p)
     s, p = timg("ПАРИЖ", "osw", 190, WHITE, True); blur_in(c, s, W / 2, 290, (t - 0.4) / 0.6, p)
     s, p = timg("+ РИМ", "osw", 190, WHITE, True); blur_in(c, s, W / 2, 500, (t - 0.65) / 0.6, p)
@@ -186,7 +233,7 @@ def sc_flight(c, t):
     c.alpha_composite(BG)
     s, p = timg("летим с Turkish Airlines", "Bold", 38, INK); blur_in(c, s, W / 2, 220, (t - 0.45) / 0.5, p)
     row = title_row([("АСТАНА", INK), ("→", BLUE), ("ПАРИЖ", BLUE)], 112); blur_in(c, row, W / 2, 268, (t - 0.6) / 0.6)
-    fan(c, ["eiffel", "louvre", "eiffel2"], t, 860, [(0.5, 0.5), (0.5, 0.45), (0.5, 0.5)])
+    fan(c, ["eiffel", V_FLIGHT, "louvre"], t, 860, [(0.5, 0.5), (0.5, 0.45), (0.5, 0.5)])
     pop_tag(c, tag("30.12 · 9 дней", BLACK, WHITE, 40), W / 2, 1290, (t - 1.2) / 0.4)
     pop_tag(c, tag("Ritz Paris · 4 ночи", BLACK, WHITE, 40), W / 2, 1365, (t - 1.4) / 0.4)
     pop_tag(c, tag("бизнес-класс на всех рейсах", BLUE, WHITE, 46), W / 2, 1460, (t - 1.65) / 0.45)
@@ -221,7 +268,7 @@ def sc_paris(c, t):
     s, p = timg("Париж · 30.12 — 03.01", "Bold", 38, INK); blur_in(c, s, W / 2, 210, (t - 0.45) / 0.5, p)
     s, p = timg("RITZ PARIS", "osw", 120, INK); blur_in(c, s, W / 2, 252, (t - 0.6) / 0.6, p)
     blur_in(c, sub_row("Place Vendôme", 5, 34), W / 2, 412, (t - 0.85) / 0.5)
-    fan(c, ["louvre", "versailles", "eiffel2"], t, 880, [(0.55, 0.45), (0.5, 0.6), (0.5, 0.5)])
+    fan(c, ["louvre", V_PARIS, "versailles"], t, 880, [(0.55, 0.45), (0.5, 0.6), (0.5, 0.5)])
     counter(c, 0, 3, " ЭКСКУРСИИ", t - 1.2, 1230, 128)
     pop_tag(c, tag("Лувр · обзорная · Версаль", BLACK, WHITE, 40), W / 2, 1440, (t - 1.8) / 0.4)
     s, p = timg("Новый год в Париже · личные гиды", "Bold", 32, GREY); blur_in(c, s, W / 2, 1490, (t - 2.0) / 0.5, p)
