@@ -22,7 +22,7 @@ def profile_card():
     """Скрин страницы eltour.kz со скруглёнными углами и тенью."""
     if _card: return _card[0]
     src = Image.open(HERE + "/src/profile.jpg").convert("RGB")
-    cw = 940; ch = round(src.height * cw / src.width); r = 44
+    cw = 800; ch = round(src.height * cw / src.width); r = 40
     src = src.resize((cw, ch), Image.LANCZOS)
     m = Image.new("L", (cw * 3, ch * 3), 0)
     ImageDraw.Draw(m).rounded_rectangle((0, 0, cw * 3 - 1, ch * 3 - 1), r * 3, fill=255)
@@ -84,7 +84,7 @@ def compose(buf, label, lt, dur, k):
             cw, ch = int(c.width * sc), int(c.height * sc)
             cc = c.resize((cw, ch), Image.LANCZOS)
             if p < 1: cc.putalpha(cc.getchannel("A").point(lambda v: int(v * min(1, p * 1.6))))
-            fr.alpha_composite(cc, ((W - cw) // 2, int(1190 + 260 * (1 - p)) - ch // 2))
+            fr.alpha_composite(cc, ((W - cw) // 2, int(1060 + 240 * (1 - p)) - ch // 2))
     if a > 0.01:
         if a < 1: im = im.copy(); im.putalpha(im.getchannel("A").point(lambda v: int(v * a)))
         fr.alpha_composite(im, ((W - im.width) // 2, ty - im.height // 2))
